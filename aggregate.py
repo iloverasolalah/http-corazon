@@ -5,15 +5,18 @@ that accept a TCP connection, and write the subscription files into sub/.
 Standard library only. Run from anywhere: paths are relative to this file.
 """
 import base64
+import collections
 import concurrent.futures as cf
 import html
 import ipaddress
 import json
+import math
 import os
 import random
 import re
 import socket
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -29,6 +32,15 @@ TCP_TIMEOUT = 3
 TCP_WORKERS = 200
 TEST_CAP = 3000
 USER_AGENT = "Mozilla/5.0 (compatible; http-corazon-aggregator)"
+
+LITE_COUNT = 150
+LITE_TYPE_COUNT = 100
+LITE_MAX_BYTES = 60 * 1024
+LITE_MAX_PER_HOST = 2
+LITE_TYPES = ("vless", "vmess", "trojan")
+COMMON_PORTS = {80, 443, 2052, 2053, 2082, 2083, 2086, 2087, 2095, 2096, 8080, 8443, 8880}
+GOOD_NETWORKS = {"ws", "grpc", "h2", "httpupgrade"}
+GOOD_SECURITY = {"tls", "reality"}
 
 LINK_RE = re.compile(
     r"(?<![A-Za-z0-9])(?:vmess|vless|trojan|ss|hysteria2|hy2)://[^\s\"'<>]+",
@@ -135,13 +147,72 @@ def parse_endpoint(link):
         return None
 
 
-def tcp_open(endpoint):
+def tcp_latency_ms(endpoint):
+    """Return the TCP connect time in milliseconds, or None if it fails."""
     host, port = endpoint
+    started = time.monotonic()
     try:
         with socket.create_connection((host, port), timeout=TCP_TIMEOUT):
-            return True
+            return round((time.monotonic() - started) * 1000)
     except Exception:
-        return False
+        return None
+
+
+def link_traits(link):
+    """Return (network, security) for a share link, lowercase, or ("", "") if unknown."""
+    scheme, _, rest = link.partition("://")
+    scheme = scheme.lower()
+    try:
+        if scheme == "vmess":
+            data = json.loads(b64decode_loose(rest.split("#")[0]))
+            return str(data.get("net", "")).lower(), str(data.get("tls", "")).lower()
+        if scheme in ("hysteria2", "hy2"):
+            return "quic", "tls"
+        query = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(link).query))
+        return query.get("type", "tcp").lower(), query.get("security", "none").lower()
+    except Exception:
+        return "", ""
+
+
+def lite_score(link, port, latency_ms):
+    """Lower is better: measured latency, plus penalties for uncommon ports and plain transports."""
+    network, security = link_traits(link)
+    score = latency_ms
+    if port != 443:
+        score += 50 if port in COMMON_PORTS else 150
+    if security not in GOOD_SECURITY and network not in GOOD_NETWORKS:
+        score += 100
+    return score
+
+
+def encoded_size(raw_bytes):
+    """Size of a base64 subscription (with its final newline) for this many raw bytes."""
+    return math.ceil(raw_bytes / 3) * 4 + 1
+
+
+def pick_lite(candidates, count, max_bytes):
+    """Pick the best links from (score, host, link) tuples.
+
+    At most one link per host in the first pass, then up to LITE_MAX_PER_HOST per host,
+    so the list spreads across servers. Stops at count links or the encoded byte budget.
+    """
+    ordered = sorted(candidates)
+    taken = set()
+    per_host = collections.Counter()
+    raw_size = 0
+    for host_cap in (1, LITE_MAX_PER_HOST):
+        for index, (_, host, link) in enumerate(ordered):
+            if len(taken) >= count:
+                break
+            if index in taken or per_host[host] >= host_cap:
+                continue
+            size = len(link.encode("utf-8")) + 1
+            if encoded_size(raw_size + size) > max_bytes:
+                continue
+            taken.add(index)
+            per_host[host] += 1
+            raw_size += size
+    return [ordered[index][2] for index in sorted(taken)]
 
 
 def write_text(name, text):
@@ -198,8 +269,9 @@ def main():
     random.shuffle(endpoint_list)
     tested = endpoint_list[:TEST_CAP]
     with cf.ThreadPoolExecutor(max_workers=TCP_WORKERS) as pool:
-        results = list(pool.map(tcp_open, tested))
-    live_endpoints = {ep for ep, ok in zip(tested, results) if ok}
+        results = list(pool.map(tcp_latency_ms, tested))
+    live_latency = {ep: ms for ep, ms in zip(tested, results) if ms is not None}
+    live_endpoints = set(live_latency)
 
     live_links = []
     for key, link in unique.items():
@@ -217,16 +289,34 @@ def main():
         return 1
 
     by_type = {"vless": [], "vmess": [], "trojan": [], "ss": []}
+    scored = []
+    scored_by_type = {scheme: [] for scheme in LITE_TYPES}
     for link in live_links:
         scheme = link.split("://", 1)[0].lower()
         if scheme in by_type:
             by_type[scheme].append(link)
+        host, port = parse_endpoint(link)
+        candidate = (lite_score(link, port, live_latency[(host, port)]), host, link)
+        scored.append(candidate)
+        if scheme in scored_by_type:
+            scored_by_type[scheme].append(candidate)
+
+    lite_all = pick_lite(scored, LITE_COUNT, LITE_MAX_BYTES)
+    lite_by_type = {
+        scheme: pick_lite(scored_by_type[scheme], LITE_TYPE_COUNT, LITE_MAX_BYTES)
+        for scheme in LITE_TYPES
+    }
 
     os.makedirs(SUB_DIR, exist_ok=True)
     write_text("mixed.txt", as_subscription(live_links))
     write_text("plain.txt", "".join(link + "\n" for link in live_links))
     for scheme, lines in by_type.items():
         write_text(f"{scheme}.txt", as_subscription(lines))
+    write_text("lite.txt", as_subscription(lite_all))
+    write_text("lite-plain.txt", "".join(link + "\n" for link in lite_all))
+    for scheme, lines in lite_by_type.items():
+        write_text(f"lite-{scheme}.txt", as_subscription(lines))
+        write_text(f"lite-{scheme}-plain.txt", "".join(link + "\n" for link in lines))
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     stats = [
@@ -247,6 +337,12 @@ def main():
         f"  hysteria2 and hy2 (in mixed/plain only): "
         f"{len(live_links) - sum(len(v) for v in by_type.values())}"
     )
+    stats.append(
+        f"Small files (lite.txt, lite-vless.txt, lite-vmess.txt, lite-trojan.txt, "
+        f"each at most {LITE_MAX_BYTES // 1024} KB encoded):"
+    )
+    stats.append(f"  lite.txt: {len(lite_all)} links")
+    stats += [f"  lite-{scheme}.txt: {len(lines)} links" for scheme, lines in lite_by_type.items()]
     write_text("updated.txt", "\n".join(stats) + "\n")
     log("\n".join(stats))
     return 0
