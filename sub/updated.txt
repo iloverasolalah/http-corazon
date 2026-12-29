@@ -1,0 +1,16 @@
+Updated: 2026-12-29 21:06 UTC
+Sources listed: 686
+Sources that could be read: 683
+Sources that failed: 3
+Links found: 1640678
+Unique links: 520405
+Unique servers: 131916
+Servers tested (cap 3000): 3000
+Live servers: 1261
+Live links in mixed.txt and plain.txt: 5776
+Live links by type:
+  vless: 2798
+  vmess: 1493
+  trojan: 904
+  ss: 580
+  hysteria2 and hy2 (in mixed/plain only): 1
