@@ -1,1876 +1,4181 @@
 {
- "generated_utc": "2026-12-30 02:55 UTC",
+ "generated_utc": "2026-12-30 03:26 UTC",
  "measured_from": "GitHub Actions runner (United States). Not your own connection.",
  "servers": [
   {
-   "name": "🇺🇸 US | 106ms | VLESS-WS",
+   "name": "🇺🇸 US | 78ms | 16.4Mbps | VLESS-WS",
    "type": "VLESS-WS",
-   "host": "ld.235231.xyz",
+   "host": "172.67.67.178",
    "port": 443,
-   "latency_ms": 106,
-   "speed_mbps": null,
+   "latency_ms": 78,
+   "speed_mbps": 16.4,
    "country": "US",
-   "id": "0d4a91f03199"
+   "id": "82954292813b",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇺🇸 US | 113ms | 21.5Mbps | VLESS-WS",
+   "name": "🌐 Unknown | 88ms | VLESS-WS",
    "type": "VLESS-WS",
-   "host": "172.67.128.201",
+   "host": "172.64.144.240",
    "port": 443,
-   "latency_ms": 113,
-   "speed_mbps": 21.5,
-   "country": "US",
-   "id": "1d5589b7ddb5"
-  },
-  {
-   "name": "🌐 Unknown | 116ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "tn1r.eu.cc",
-   "port": 443,
-   "latency_ms": 116,
+   "latency_ms": 88,
    "speed_mbps": null,
    "country": null,
-   "id": "85c2eb397008"
+   "id": "081966fc8da9",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🌐 Unknown | 120ms | VLESS-WS",
+   "name": "🌐 Unknown | 92ms | VLESS-WS",
    "type": "VLESS-WS",
-   "host": "104.20.28.233",
+   "host": "172.64.150.248",
+   "port": 443,
+   "latency_ms": 92,
+   "speed_mbps": null,
+   "country": null,
+   "id": "5af0475d352d",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 94ms | 4.4Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "104.17.3.81",
+   "port": 443,
+   "latency_ms": 94,
+   "speed_mbps": 4.4,
+   "country": "SG",
+   "id": "ce5497772eee",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 106ms | 20Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "mybb.com",
+   "port": 443,
+   "latency_ms": 106,
+   "speed_mbps": 20.0,
+   "country": "US",
+   "id": "7f0ce52317fb",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 120ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "104.19.50.28",
    "port": 443,
    "latency_ms": 120,
    "speed_mbps": null,
-   "country": null,
-   "id": "84c772bcbf0f"
+   "country": "US",
+   "id": "5b46465d186c",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🌐 Unknown | 123ms | VLESS-WS",
+   "name": "🇩🇪 DE | 121ms | VLESS-WS",
    "type": "VLESS-WS",
-   "host": "172.67.160.192",
+   "host": "154.197.64.252",
    "port": 443,
-   "latency_ms": 123,
+   "latency_ms": 121,
+   "speed_mbps": null,
+   "country": "DE",
+   "id": "e6f422e64f59",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 135ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "104.26.1.117",
+   "port": 443,
+   "latency_ms": 135,
    "speed_mbps": null,
    "country": null,
-   "id": "8acdf8e102ac"
+   "id": "0486fd618fac",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 125ms | 3.9Mbps | VLESS-WS",
+   "name": "🇺🇸 US | 154ms | VLESS-WS",
    "type": "VLESS-WS",
-   "host": "172.67.178.143",
+   "host": "104.17.0.5",
    "port": 443,
-   "latency_ms": 125,
-   "speed_mbps": 3.9,
-   "country": "DE",
-   "id": "18aeea646b7b"
+   "latency_ms": 154,
+   "speed_mbps": null,
+   "country": "US",
+   "id": "0def55535a18",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 125ms | 4.7Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.67.235.78",
-   "port": 443,
-   "latency_ms": 125,
-   "speed_mbps": 4.7,
-   "country": "DE",
-   "id": "11c19c1c3add"
-  },
-  {
-   "name": "🇩🇪 DE | 126ms | 4.5Mbps | VLESS-WS",
+   "name": "🇳🇱 NL | 159ms | 4.7Mbps | VLESS-WS",
    "type": "VLESS-WS",
    "host": "medium.com",
    "port": 443,
-   "latency_ms": 126,
-   "speed_mbps": 4.5,
-   "country": "DE",
-   "id": "ca7e50221d96"
+   "latency_ms": 159,
+   "speed_mbps": 4.7,
+   "country": "NL",
+   "id": "ca7e50221d96",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇺🇸 US | 130ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.67.251.133",
-   "port": 443,
-   "latency_ms": 130,
-   "speed_mbps": null,
-   "country": "US",
-   "id": "9edac10cbc52"
-  },
-  {
-   "name": "🌐 Unknown | 134ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.64.156.230",
-   "port": 443,
-   "latency_ms": 134,
-   "speed_mbps": null,
-   "country": null,
-   "id": "3af5a77aedac"
-  },
-  {
-   "name": "🇩🇪 DE | 138ms | 4.4Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "netra-28e601.ruzgarsis053gmailcomsaccount.workers.dev",
-   "port": 443,
-   "latency_ms": 138,
-   "speed_mbps": 4.4,
-   "country": "DE",
-   "id": "85d219959b6e"
-  },
-  {
-   "name": "🇺🇸 US | 145ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "epam.com",
-   "port": 443,
-   "latency_ms": 145,
-   "speed_mbps": null,
-   "country": "US",
-   "id": "63d008d21906"
-  },
-  {
-   "name": "🇩🇪 DE | 160ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "5.175.141.15",
-   "port": 443,
-   "latency_ms": 160,
-   "speed_mbps": null,
-   "country": "DE",
-   "id": "ea25e43a2204"
-  },
-  {
-   "name": "🇺🇸 US | 164ms | 20.1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "amberglen.hobbybroken.com",
-   "port": 443,
-   "latency_ms": 164,
-   "speed_mbps": 20.1,
-   "country": "US",
-   "id": "46c079040756"
-  },
-  {
-   "name": "🇩🇪 DE | 165ms | 3.9Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "www.buydomains.com",
-   "port": 443,
-   "latency_ms": 165,
-   "speed_mbps": 3.9,
-   "country": "DE",
-   "id": "84ca32d144d5"
-  },
-  {
-   "name": "🌐 Unknown | 167ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.64.147.154",
-   "port": 443,
-   "latency_ms": 167,
-   "speed_mbps": null,
-   "country": null,
-   "id": "e14d2c66cb2a"
-  },
-  {
-   "name": "🌐 Unknown | 170ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.64.150.34",
-   "port": 443,
-   "latency_ms": 170,
-   "speed_mbps": null,
-   "country": null,
-   "id": "402725db1eca"
-  },
-  {
-   "name": "🇺🇸 US | 175ms | 3.9Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.67.226.201",
-   "port": 443,
-   "latency_ms": 175,
-   "speed_mbps": 3.9,
-   "country": "US",
-   "id": "5e2dd816254c"
-  },
-  {
-   "name": "🇺🇸 US | 180ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.67.76.128",
-   "port": 443,
-   "latency_ms": 180,
-   "speed_mbps": null,
-   "country": "US",
-   "id": "1caae4a3e316"
-  },
-  {
-   "name": "🇺🇸 US | 181ms | 8.1Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "789156.xyz",
-   "port": 443,
-   "latency_ms": 181,
-   "speed_mbps": 8.1,
-   "country": "US",
-   "id": "540084be0d5d"
-  },
-  {
-   "name": "🇺🇸 US | 188ms | VLESS-WS",
+   "name": "🇺🇸 US | 161ms | VLESS-WS",
    "type": "VLESS-WS",
    "host": "web-tomcat.pages.dev",
    "port": 443,
-   "latency_ms": 188,
+   "latency_ms": 161,
    "speed_mbps": null,
    "country": "US",
-   "id": "ba345ddb2547"
+   "id": "ba345ddb2547",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇺🇸 US | 197ms | 7.1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "38.180.90.30",
-   "port": 443,
-   "latency_ms": 197,
-   "speed_mbps": 7.1,
-   "country": "US",
-   "id": "ce216cda71ab"
-  },
-  {
-   "name": "🇺🇸 US | 206ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.66.0.225",
-   "port": 443,
-   "latency_ms": 206,
-   "speed_mbps": null,
-   "country": "US",
-   "id": "4094627f9a93"
-  },
-  {
-   "name": "🇺🇸 US | 214ms | 17.7Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "54.148.89.32",
-   "port": 443,
-   "latency_ms": 214,
-   "speed_mbps": 17.7,
-   "country": "US",
-   "id": "0a07246a9c15"
-  },
-  {
-   "name": "🌐 Unknown | 229ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.64.147.180",
-   "port": 443,
-   "latency_ms": 229,
-   "speed_mbps": null,
-   "country": null,
-   "id": "11bfbdec3001"
-  },
-  {
-   "name": "🇺🇸 US | 234ms | 15Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "104.21.1.78",
-   "port": 443,
-   "latency_ms": 234,
-   "speed_mbps": 15.0,
-   "country": "US",
-   "id": "cc88d6c2e237"
-  },
-  {
-   "name": "🇺🇸 US | 246ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.66.217.17",
-   "port": 443,
-   "latency_ms": 246,
-   "speed_mbps": null,
-   "country": "US",
-   "id": "97a15f29270f"
-  },
-  {
-   "name": "🇺🇸 US | 256ms | 4.9Mbps | VLESS-WS",
+   "name": "🇺🇸 US | 172ms | 28.3Mbps | VLESS-WS",
    "type": "VLESS-WS",
    "host": "104.24.30.89",
    "port": 443,
-   "latency_ms": 256,
-   "speed_mbps": 4.9,
+   "latency_ms": 172,
+   "speed_mbps": 28.3,
    "country": "US",
-   "id": "61c7bb3e9ca3"
+   "id": "61c7bb3e9ca3",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 197ms | 4.7Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.67.235.78",
+   "port": 443,
+   "latency_ms": 197,
+   "speed_mbps": 4.7,
+   "country": "DE",
+   "id": "11c19c1c3add",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 198ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "188.164.248.67",
+   "port": 443,
+   "latency_ms": 198,
+   "speed_mbps": null,
+   "country": "US",
+   "id": "12403d1ebc34",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 200ms | 4.2Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "www.buydomains.com",
+   "port": 443,
+   "latency_ms": 200,
+   "speed_mbps": 4.2,
+   "country": "DE",
+   "id": "84ca32d144d5",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 201ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "104.21.1.78",
+   "port": 443,
+   "latency_ms": 201,
+   "speed_mbps": null,
+   "country": "US",
+   "id": "cc88d6c2e237",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 205ms | 16.8Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "ld.235231.xyz",
+   "port": 443,
+   "latency_ms": 205,
+   "speed_mbps": 16.8,
+   "country": null,
+   "id": "0d4a91f03199",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 208ms | 40Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "54.148.89.32",
+   "port": 443,
+   "latency_ms": 208,
+   "speed_mbps": 40.0,
+   "country": "US",
+   "id": "0a07246a9c15",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 209ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "104.20.28.233",
+   "port": 443,
+   "latency_ms": 209,
+   "speed_mbps": null,
+   "country": null,
+   "id": "84c772bcbf0f",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 211ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.64.150.34",
+   "port": 443,
+   "latency_ms": 211,
+   "speed_mbps": null,
+   "country": null,
+   "id": "402725db1eca",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 214ms | 10.1Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "789156.xyz",
+   "port": 443,
+   "latency_ms": 214,
+   "speed_mbps": 10.1,
+   "country": "US",
+   "id": "540084be0d5d",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 216ms | 10.7Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.67.128.201",
+   "port": 443,
+   "latency_ms": 216,
+   "speed_mbps": 10.7,
+   "country": "US",
+   "id": "1d5589b7ddb5",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 219ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "5.175.141.15",
+   "port": 443,
+   "latency_ms": 219,
+   "speed_mbps": null,
+   "country": "DE",
+   "id": "ea25e43a2204",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 228ms | 5.4Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "netra-28e601.ruzgarsis053gmailcomsaccount.workers.dev",
+   "port": 443,
+   "latency_ms": 228,
+   "speed_mbps": 5.4,
+   "country": "DE",
+   "id": "85d219959b6e",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 231ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.64.156.230",
+   "port": 443,
+   "latency_ms": 231,
+   "speed_mbps": null,
+   "country": null,
+   "id": "3af5a77aedac",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 232ms | 4.9Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.67.178.143",
+   "port": 443,
+   "latency_ms": 232,
+   "speed_mbps": 4.9,
+   "country": "DE",
+   "id": "18aeea646b7b",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 238ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.67.160.192",
+   "port": 443,
+   "latency_ms": 238,
+   "speed_mbps": null,
+   "country": null,
+   "id": "8acdf8e102ac",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 242ms | 10.7Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.67.226.201",
+   "port": 443,
+   "latency_ms": 242,
+   "speed_mbps": 10.7,
+   "country": "US",
+   "id": "5e2dd816254c",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 252ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.64.147.154",
+   "port": 443,
+   "latency_ms": 252,
+   "speed_mbps": null,
+   "country": null,
+   "id": "e14d2c66cb2a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 252ms | TROJAN-WS",
+   "type": "TROJAN-WS",
+   "host": "172.64.151.227",
+   "port": 443,
+   "latency_ms": 252,
+   "speed_mbps": null,
+   "country": "US",
+   "id": "aecacd6776e5",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 256ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "tn1r.eu.cc",
+   "port": 443,
+   "latency_ms": 256,
+   "speed_mbps": null,
+   "country": null,
+   "id": "85c2eb397008",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
    "name": "🇺🇸 US | 258ms | VLESS-WS",
    "type": "VLESS-WS",
-   "host": "188.164.248.67",
+   "host": "172.67.251.133",
    "port": 443,
    "latency_ms": 258,
    "speed_mbps": null,
    "country": "US",
-   "id": "12403d1ebc34"
+   "id": "9edac10cbc52",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇸🇬 SG | 288ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "103.232.94.154",
-   "port": 443,
-   "latency_ms": 288,
-   "speed_mbps": null,
-   "country": "SG",
-   "id": "19d1272e46f7"
-  },
-  {
-   "name": "🇺🇸 US | 304ms | TROJAN-WS",
+   "name": "🇺🇸 US | 262ms | TROJAN-WS",
    "type": "TROJAN-WS",
    "host": "104.17.216.149",
    "port": 443,
-   "latency_ms": 304,
+   "latency_ms": 262,
    "speed_mbps": null,
    "country": "US",
-   "id": "49e1bcb9bbd4"
+   "id": "49e1bcb9bbd4",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🌐 Unknown | 311ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.67.145.14",
+   "name": "🇺🇸 US | 274ms | 16Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "amberglen.hobbybroken.com",
    "port": 443,
-   "latency_ms": 311,
+   "latency_ms": 274,
+   "speed_mbps": 16.0,
+   "country": "US",
+   "id": "46c079040756",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 276ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.64.147.180",
+   "port": 443,
+   "latency_ms": 276,
    "speed_mbps": null,
    "country": null,
-   "id": "8ac71da643e6"
+   "id": "11bfbdec3001",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇺🇸 US | 313ms | TROJAN-WS",
-   "type": "TROJAN-WS",
-   "host": "172.64.151.227",
+   "name": "🇺🇸 US | 294ms | 9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "66.179.95.26",
    "port": 443,
-   "latency_ms": 313,
-   "speed_mbps": null,
+   "latency_ms": 294,
+   "speed_mbps": 9.0,
    "country": "US",
-   "id": "aecacd6776e5"
+   "id": "4c31d5c56c88",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇺🇸 US | 322ms | 10.8Mbps | VLESS-REALITY",
+   "name": "🇺🇸 US | 318ms | 0.8Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "5.34.178.120",
+   "port": 443,
+   "latency_ms": 318,
+   "speed_mbps": 0.8,
+   "country": "US",
+   "id": "23a0d7cfff24",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 327ms | 5.2Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "45.131.5.138",
+   "port": 443,
+   "latency_ms": 327,
+   "speed_mbps": 5.2,
+   "country": "US",
+   "id": "9ca3832c11fd",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 338ms | 6.4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "38.180.90.30",
+   "port": 443,
+   "latency_ms": 338,
+   "speed_mbps": 6.4,
+   "country": "US",
+   "id": "ce216cda71ab",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 339ms | 10.5Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "143.246.138.123",
    "port": 443,
-   "latency_ms": 322,
-   "speed_mbps": 10.8,
+   "latency_ms": 339,
+   "speed_mbps": 10.5,
    "country": "US",
-   "id": "6213df49a4ae"
+   "id": "6213df49a4ae",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇨🇦 CA | 380ms | 10.7Mbps | VLESS-REALITY",
+   "name": "🇺🇸 US | 372ms | 9.3Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "23.237.47.190",
+   "port": 443,
+   "latency_ms": 372,
+   "speed_mbps": 9.3,
+   "country": "US",
+   "id": "61456960b103",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇨🇦 CA | 400ms | 10.8Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "185.206.170.102",
    "port": 443,
-   "latency_ms": 380,
-   "speed_mbps": 10.7,
+   "latency_ms": 400,
+   "speed_mbps": 10.8,
    "country": "CA",
-   "id": "ec250d3c8209"
+   "id": "ec250d3c8209",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇨🇦 CA | 390ms | 9.8Mbps | VLESS-WS",
+   "name": "🇺🇸 US | 413ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "epam.com",
+   "port": 443,
+   "latency_ms": 413,
+   "speed_mbps": null,
+   "country": "US",
+   "id": "63d008d21906",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇨🇦 CA | 414ms | 9.7Mbps | VLESS-WS",
    "type": "VLESS-WS",
    "host": "aws21-d83b.ir-learn.com",
    "port": 443,
-   "latency_ms": 390,
-   "speed_mbps": 9.8,
+   "latency_ms": 414,
+   "speed_mbps": 9.7,
    "country": "CA",
-   "id": "a066a59a8342"
+   "id": "a066a59a8342",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇺🇸 US | 407ms | 10.2Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "aws25-1c33.ir-learn.com",
-   "port": 443,
-   "latency_ms": 407,
-   "speed_mbps": 10.2,
-   "country": "US",
-   "id": "1f210e76ef3f"
-  },
-  {
-   "name": "🇯🇵 JP | 459ms | 7.3Mbps | VLESS-REALITY",
+   "name": "🇯🇵 JP | 437ms | 8.2Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "158.101.151.157",
    "port": 443,
-   "latency_ms": 459,
-   "speed_mbps": 7.3,
+   "latency_ms": 437,
+   "speed_mbps": 8.2,
    "country": "JP",
-   "id": "51d80e166c38"
+   "id": "51d80e166c38",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 479ms | 5.3Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "171.22.183.136",
-   "port": 443,
-   "latency_ms": 479,
-   "speed_mbps": 5.3,
-   "country": "NL",
-   "id": "4fc2f84b0826"
-  },
-  {
-   "name": "🇯🇵 JP | 483ms | 6.7Mbps | VLESS-REALITY",
+   "name": "🇯🇵 JP | 441ms | 7.6Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "31.76.91.98",
    "port": 443,
-   "latency_ms": 483,
-   "speed_mbps": 6.7,
+   "latency_ms": 441,
+   "speed_mbps": 7.6,
    "country": "JP",
-   "id": "e638a3e2117f"
+   "id": "e638a3e2117f",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇯🇵 JP | 496ms | 6.5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "96.62.214.20",
+   "name": "🇺🇸 US | 443ms | 7.7Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "aws25-1c33.ir-learn.com",
    "port": 443,
-   "latency_ms": 496,
-   "speed_mbps": 6.5,
-   "country": "JP",
-   "id": "28af99ad563b"
-  },
-  {
-   "name": "🇺🇸 US | 510ms | 0.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "38.55.146.72",
-   "port": 443,
-   "latency_ms": 510,
-   "speed_mbps": 0.6,
+   "latency_ms": 443,
+   "speed_mbps": 7.7,
    "country": "US",
-   "id": "a144a53c5f88"
+   "id": "1f210e76ef3f",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🌐 Unknown | 526ms | VLESS-WS",
+   "name": "🇸🇬 SG | 465ms | 3.5Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "103.232.94.154",
+   "port": 443,
+   "latency_ms": 465,
+   "speed_mbps": 3.5,
+   "country": "SG",
+   "id": "19d1272e46f7",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇯🇵 JP | 484ms | 5.2Mbps | VLESS-GRPC",
+   "type": "VLESS-GRPC",
+   "host": "172.67.192.112",
+   "port": 443,
+   "latency_ms": 484,
+   "speed_mbps": 5.2,
+   "country": "JP",
+   "id": "9b6b5205a109",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 503ms | 6.1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "171.22.183.136",
+   "port": 443,
+   "latency_ms": 503,
+   "speed_mbps": 6.1,
+   "country": "NL",
+   "id": "4fc2f84b0826",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 508ms | VLESS-WS",
    "type": "VLESS-WS",
    "host": "cdn.7zz.cn",
    "port": 443,
-   "latency_ms": 526,
+   "latency_ms": 508,
    "speed_mbps": null,
    "country": null,
-   "id": "927984dfdcd7"
+   "id": "927984dfdcd7",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 543ms | 6.1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "5.149.254.13",
+   "name": "🇯🇵 JP | 525ms | 8.5Mbps | VLESS-GRPC",
+   "type": "VLESS-GRPC",
+   "host": "104.16.183.101",
    "port": 443,
-   "latency_ms": 543,
-   "speed_mbps": 6.1,
-   "country": "NL",
-   "id": "a229f6277166"
+   "latency_ms": 525,
+   "speed_mbps": 8.5,
+   "country": "JP",
+   "id": "c0ecbf3efa4d",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇫🇷 FR | 548ms | 2.8Mbps | VLESS-REALITY",
+   "name": "🇺🇸 US | 533ms | 3.7Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "135.126.18.84",
+   "host": "us.soonteam.online",
    "port": 443,
-   "latency_ms": 548,
-   "speed_mbps": 2.8,
-   "country": "FR",
-   "id": "87a3ffc080ed"
+   "latency_ms": 533,
+   "speed_mbps": 3.7,
+   "country": "US",
+   "id": "efb6379d0c46",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 556ms | 6Mbps | VLESS-REALITY",
+   "name": "🇯🇵 JP | 553ms | 6.3Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "98.142.252.155",
+   "host": "96.62.214.20",
    "port": 443,
-   "latency_ms": 556,
-   "speed_mbps": 6.0,
-   "country": "NL",
-   "id": "61ecc88dc7ab"
+   "latency_ms": 553,
+   "speed_mbps": 6.3,
+   "country": "JP",
+   "id": "28af99ad563b",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 561ms | 6Mbps | VLESS-REALITY",
+   "name": "🇵🇱 PL | 596ms | 5.2Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "94.126.225.119",
+   "host": "130.78.31.161",
    "port": 443,
-   "latency_ms": 561,
-   "speed_mbps": 6.0,
-   "country": "NL",
-   "id": "fbe3e5c62a0a"
+   "latency_ms": 596,
+   "speed_mbps": 5.2,
+   "country": "PL",
+   "id": "9ae7d6b2d0f9",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇪🇸 ES | 562ms | 6.4Mbps | VLESS-REALITY",
+   "name": "🇵🇱 PL | 600ms | 5.2Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "212.227.41.13",
+   "host": "45.198.0.91",
    "port": 443,
-   "latency_ms": 562,
-   "speed_mbps": 6.4,
-   "country": "ES",
-   "id": "36ccc1eb36e0"
+   "latency_ms": 600,
+   "speed_mbps": 5.2,
+   "country": "PL",
+   "id": "aac2db8c595f",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 567ms | 6.1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "31.56.214.236",
-   "port": 443,
-   "latency_ms": 567,
-   "speed_mbps": 6.1,
-   "country": "NL",
-   "id": "5cfa4c84bb2a"
-  },
-  {
-   "name": "🇩🇪 DE | 569ms | 5.8Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "178.214.109.32",
-   "port": 443,
-   "latency_ms": 569,
-   "speed_mbps": 5.8,
-   "country": "DE",
-   "id": "25e3d0dd1f2a"
-  },
-  {
-   "name": "🇳🇱 NL | 572ms | 5.1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "5.8.34.15",
-   "port": 443,
-   "latency_ms": 572,
-   "speed_mbps": 5.1,
-   "country": "NL",
-   "id": "cdd87f9225a6"
-  },
-  {
-   "name": "🇳🇱 NL | 575ms | 5.9Mbps | VLESS-REALITY",
+   "name": "🇳🇱 NL | 600ms | 5.7Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "82.41.188.205",
    "port": 443,
-   "latency_ms": 575,
-   "speed_mbps": 5.9,
-   "country": "NL",
-   "id": "9b4aeec90c82"
-  },
-  {
-   "name": "🇪🇸 ES | 579ms | 5.8Mbps | VLESS-XHTTP",
-   "type": "VLESS-XHTTP",
-   "host": "157.228.69.153",
-   "port": 443,
-   "latency_ms": 579,
-   "speed_mbps": 5.8,
-   "country": "ES",
-   "id": "325f10d61e9a"
-  },
-  {
-   "name": "🇳🇱 NL | 588ms | 4.3Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "45.141.119.149",
-   "port": 443,
-   "latency_ms": 588,
-   "speed_mbps": 4.3,
-   "country": "NL",
-   "id": "ee435e6d7733"
-  },
-  {
-   "name": "🇫🇷 FR | 589ms | 6.1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "104.164.82.74",
-   "port": 443,
-   "latency_ms": 589,
-   "speed_mbps": 6.1,
-   "country": "FR",
-   "id": "ed1d3586d5a9"
-  },
-  {
-   "name": "🇳🇱 NL | 589ms | 5.7Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "195.123.217.226",
-   "port": 443,
-   "latency_ms": 589,
+   "latency_ms": 600,
    "speed_mbps": 5.7,
    "country": "NL",
-   "id": "fe77bd2f1000"
+   "id": "9b4aeec90c82",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 593ms | 5.6Mbps | VLESS-REALITY",
+   "name": "🇫🇷 FR | 604ms | 5.5Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "72.57.78.170",
+   "host": "135.126.18.82",
    "port": 443,
-   "latency_ms": 593,
-   "speed_mbps": 5.6,
+   "latency_ms": 604,
+   "speed_mbps": 5.5,
+   "country": "FR",
+   "id": "7ff9fee876b0",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 605ms | 5.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "153.52.141.251",
+   "port": 443,
+   "latency_ms": 605,
+   "speed_mbps": 5.7,
    "country": "NL",
-   "id": "eaaa8b8d18a7"
+   "id": "b674da43f1c7",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 597ms | 6Mbps | VLESS-REALITY",
+   "name": "🇳🇱 NL | 608ms | 5.4Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "91.98.98.152",
+   "host": "198.105.112.30",
    "port": 443,
-   "latency_ms": 597,
-   "speed_mbps": 6.0,
-   "country": "DE",
-   "id": "fcaa15d57c7a"
+   "latency_ms": 608,
+   "speed_mbps": 5.4,
+   "country": "NL",
+   "id": "ada842a15d80",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 598ms | 6.1Mbps | VLESS-XHTTP",
-   "type": "VLESS-XHTTP",
-   "host": "91.107.191.188",
+   "name": "🇩🇪 DE | 611ms | 5.6Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "151.241.173.79",
    "port": 443,
-   "latency_ms": 598,
-   "speed_mbps": 6.1,
+   "latency_ms": 611,
+   "speed_mbps": 5.6,
    "country": "DE",
-   "id": "3749daec3307"
+   "id": "fc3d115b3edd",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇫🇷 FR | 599ms | 6Mbps | VLESS-REALITY",
+   "name": "🇫🇷 FR | 611ms | 3Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "83.243.86.189",
    "port": 443,
-   "latency_ms": 599,
-   "speed_mbps": 6.0,
+   "latency_ms": 611,
+   "speed_mbps": 3.0,
    "country": "FR",
-   "id": "7bc88200c5f2"
+   "id": "7bc88200c5f2",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 600ms | 5.8Mbps | VLESS-REALITY",
+   "name": "🇳🇱 NL | 614ms | 5.5Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "195.123.221.36",
+   "host": "31.56.214.236",
    "port": 443,
-   "latency_ms": 600,
-   "speed_mbps": 5.8,
+   "latency_ms": 614,
+   "speed_mbps": 5.5,
    "country": "NL",
-   "id": "f452e1b30093"
+   "id": "5cfa4c84bb2a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 601ms | 5.4Mbps | VLESS-REALITY",
+   "name": "🇫🇷 FR | 616ms | 6.1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "104.164.82.74",
+   "port": 443,
+   "latency_ms": 616,
+   "speed_mbps": 6.1,
+   "country": "FR",
+   "id": "ed1d3586d5a9",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇹🇼 TW | 616ms | 1.6Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "130.94.36.68",
+   "port": 443,
+   "latency_ms": 616,
+   "speed_mbps": 1.6,
+   "country": "TW",
+   "id": "1c02ecd11dec",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 619ms | 4.7Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "171.22.119.36",
    "port": 443,
-   "latency_ms": 601,
-   "speed_mbps": 5.4,
+   "latency_ms": 619,
+   "speed_mbps": 4.7,
    "country": "DE",
-   "id": "1595d31f856f"
+   "id": "1595d31f856f",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 604ms | 5.4Mbps | VLESS-REALITY",
+   "name": "🇳🇱 NL | 621ms | 5.1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "82.41.188.162",
+   "port": 443,
+   "latency_ms": 621,
+   "speed_mbps": 5.1,
+   "country": "NL",
+   "id": "640f9d6f57f3",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 624ms | 5.3Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "144.31.168.200",
    "port": 443,
-   "latency_ms": 604,
+   "latency_ms": 624,
+   "speed_mbps": 5.3,
+   "country": "DE",
+   "id": "7a5a36fc3fdc",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇷 FR | 625ms | 5.1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "135.126.18.84",
+   "port": 443,
+   "latency_ms": 625,
+   "speed_mbps": 5.1,
+   "country": "FR",
+   "id": "87a3ffc080ed",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇮🇪 IE | 626ms | 5.4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "149.33.28.231",
+   "port": 443,
+   "latency_ms": 626,
    "speed_mbps": 5.4,
-   "country": "DE",
-   "id": "7a5a36fc3fdc"
-  },
-  {
-   "name": "🇵🇱 PL | 605ms | 5.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "83.168.124.53",
-   "port": 443,
-   "latency_ms": 605,
-   "speed_mbps": 5.6,
-   "country": "PL",
-   "id": "1b59150bf3c7"
-  },
-  {
-   "name": "🇸🇪 SE | 606ms | 5.5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "187.54.11.229",
-   "port": 443,
-   "latency_ms": 606,
-   "speed_mbps": 5.5,
-   "country": "SE",
-   "id": "30f96ff215d9"
-  },
-  {
-   "name": "🇸🇪 SE | 606ms | 5.3Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "187.54.13.71",
-   "port": 443,
-   "latency_ms": 606,
-   "speed_mbps": 5.3,
-   "country": "SE",
-   "id": "e120f4554c88"
-  },
-  {
-   "name": "🇩🇪 DE | 615ms | 5.3Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "153.79.169.25",
-   "port": 443,
-   "latency_ms": 615,
-   "speed_mbps": 5.3,
-   "country": "DE",
-   "id": "ea548a62a770"
-  },
-  {
-   "name": "🇮🇪 IE | 615ms | 5Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "34.255.236.200",
-   "port": 443,
-   "latency_ms": 615,
-   "speed_mbps": 5.0,
    "country": "IE",
-   "id": "a0aee50ea6ac"
+   "id": "f92c1e6b895c",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 623ms | 5.4Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "104.224.47.122",
-   "port": 443,
-   "latency_ms": 623,
-   "speed_mbps": 5.4,
-   "country": "DE",
-   "id": "94ace81a8bb8"
-  },
-  {
-   "name": "🇩🇪 DE | 627ms | 6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "jdwacdi.cvewfjg.shop",
-   "port": 443,
-   "latency_ms": 627,
-   "speed_mbps": 6.0,
-   "country": "DE",
-   "id": "dcf3ed90a520"
-  },
-  {
-   "name": "🇵🇱 PL | 628ms | 5.5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "83.168.88.243",
-   "port": 443,
-   "latency_ms": 628,
-   "speed_mbps": 5.5,
-   "country": "PL",
-   "id": "1f6f183032d8"
-  },
-  {
-   "name": "🇩🇪 DE | 634ms | 5.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "spree.nordlinemedia.com",
-   "port": 443,
-   "latency_ms": 634,
-   "speed_mbps": 5.6,
-   "country": "DE",
-   "id": "2a02459c5f9a"
-  },
-  {
-   "name": "🇸🇪 SE | 636ms | 5.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "144.31.179.104",
-   "port": 443,
-   "latency_ms": 636,
-   "speed_mbps": 5.6,
-   "country": "SE",
-   "id": "c0fb2a440c7d"
-  },
-  {
-   "name": "🇩🇪 DE | 641ms | 3.7Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "157.173.18.95",
-   "port": 443,
-   "latency_ms": 641,
-   "speed_mbps": 3.7,
-   "country": "DE",
-   "id": "bfed3369463f"
-  },
-  {
-   "name": "🇺🇸 US | 647ms | TROJAN-WS",
-   "type": "TROJAN-WS",
-   "host": "104.21.13.111",
-   "port": 443,
-   "latency_ms": 647,
-   "speed_mbps": null,
-   "country": "US",
-   "id": "7ec3b5f52415"
-  },
-  {
-   "name": "🇭🇰 HK | 662ms | 1.4Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "181.215.18.22",
-   "port": 443,
-   "latency_ms": 662,
-   "speed_mbps": 1.4,
-   "country": "HK",
-   "id": "2602cdb49d60"
-  },
-  {
-   "name": "🇬🇧 GB | 662ms | 5.2Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "51.24.252.205",
-   "port": 443,
-   "latency_ms": 662,
-   "speed_mbps": 5.2,
-   "country": "GB",
-   "id": "8cb1aecfb78b"
-  },
-  {
-   "name": "🇸🇪 SE | 667ms | 5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "79.108.164.182",
-   "port": 443,
-   "latency_ms": 667,
-   "speed_mbps": 5.0,
-   "country": "SE",
-   "id": "05b97dd2e2fb"
-  },
-  {
-   "name": "🇩🇪 DE | 679ms | 5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "ger2.fghy27.top",
-   "port": 443,
-   "latency_ms": 679,
-   "speed_mbps": 5.0,
-   "country": "DE",
-   "id": "b1f5cf3112dd"
-  },
-  {
-   "name": "🇭🇰 HK | 701ms | 3.5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "82.25.46.58",
-   "port": 443,
-   "latency_ms": 701,
-   "speed_mbps": 3.5,
-   "country": "HK",
-   "id": "600a85defebc"
-  },
-  {
-   "name": "🇰🇷 KR | 703ms | 5.7Mbps | VLESS-REALITY",
+   "name": "🇰🇷 KR | 632ms | 6.1Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "203.227.191.97",
    "port": 443,
-   "latency_ms": 703,
-   "speed_mbps": 5.7,
+   "latency_ms": 632,
+   "speed_mbps": 6.1,
    "country": "KR",
-   "id": "22d6a95b6fae"
+   "id": "22d6a95b6fae",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 704ms | 6Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "13.33.53.41",
+   "name": "🇳🇱 NL | 632ms | 5.3Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "98.142.252.155",
    "port": 443,
-   "latency_ms": 704,
-   "speed_mbps": 6.0,
+   "latency_ms": 632,
+   "speed_mbps": 5.3,
+   "country": "NL",
+   "id": "61ecc88dc7ab",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 635ms | 5.3Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "94.126.225.119",
+   "port": 443,
+   "latency_ms": 635,
+   "speed_mbps": 5.3,
+   "country": "NL",
+   "id": "fbe3e5c62a0a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 638ms | 5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "5.149.254.13",
+   "port": 443,
+   "latency_ms": 638,
+   "speed_mbps": 5.0,
+   "country": "NL",
+   "id": "a229f6277166",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 648ms | 5.1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "195.123.217.226",
+   "port": 443,
+   "latency_ms": 648,
+   "speed_mbps": 5.1,
+   "country": "NL",
+   "id": "fe77bd2f1000",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇪 SE | 650ms | 5.1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "187.54.13.71",
+   "port": 443,
+   "latency_ms": 650,
+   "speed_mbps": 5.1,
+   "country": "SE",
+   "id": "e120f4554c88",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 650ms | 5.2Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "195.123.221.36",
+   "port": 443,
+   "latency_ms": 650,
+   "speed_mbps": 5.2,
+   "country": "NL",
+   "id": "f452e1b30093",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇪🇸 ES | 651ms | 5.6Mbps | VLESS-XHTTP",
+   "type": "VLESS-XHTTP",
+   "host": "157.228.69.153",
+   "port": 443,
+   "latency_ms": 651,
+   "speed_mbps": 5.6,
+   "country": "ES",
+   "id": "325f10d61e9a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 651ms | 5.5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "5.8.34.15",
+   "port": 443,
+   "latency_ms": 651,
+   "speed_mbps": 5.5,
+   "country": "NL",
+   "id": "cdd87f9225a6",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 652ms | 1.5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "157.173.18.95",
+   "port": 443,
+   "latency_ms": 652,
+   "speed_mbps": 1.5,
    "country": "DE",
-   "id": "fa375efdbfcc"
+   "id": "bfed3369463f",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 712ms | 5.1Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "3.69.57.134",
+   "name": "🇳🇱 NL | 660ms | 1.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "45.141.119.149",
    "port": 443,
-   "latency_ms": 712,
+   "latency_ms": 660,
+   "speed_mbps": 1.7,
+   "country": "NL",
+   "id": "ee435e6d7733",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 660ms | 3.9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "72.57.78.170",
+   "port": 443,
+   "latency_ms": 660,
+   "speed_mbps": 3.9,
+   "country": "NL",
+   "id": "eaaa8b8d18a7",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 661ms | 4.9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "104.224.47.122",
+   "port": 443,
+   "latency_ms": 661,
+   "speed_mbps": 4.9,
+   "country": "DE",
+   "id": "94ace81a8bb8",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 661ms | 4.9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "178.214.109.32",
+   "port": 443,
+   "latency_ms": 661,
+   "speed_mbps": 4.9,
+   "country": "DE",
+   "id": "25e3d0dd1f2a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 662ms | 1.5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "de2.lalibobi.online",
+   "port": 443,
+   "latency_ms": 662,
+   "speed_mbps": 1.5,
+   "country": "DE",
+   "id": "14650d8ddc92",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 663ms | 5.2Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "spree.nordlinemedia.com",
+   "port": 443,
+   "latency_ms": 663,
+   "speed_mbps": 5.2,
+   "country": "DE",
+   "id": "2a02459c5f9a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 665ms | 5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "153.79.169.25",
+   "port": 443,
+   "latency_ms": 665,
+   "speed_mbps": 5.0,
+   "country": "DE",
+   "id": "ea548a62a770",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 666ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.67.145.14",
+   "port": 443,
+   "latency_ms": 666,
+   "speed_mbps": null,
+   "country": null,
+   "id": "8ac71da643e6",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇪 SE | 669ms | 5.3Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "144.31.179.104",
+   "port": 443,
+   "latency_ms": 669,
+   "speed_mbps": 5.3,
+   "country": "SE",
+   "id": "c0fb2a440c7d",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇮🇪 IE | 669ms | 5.7Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "34.255.236.200",
+   "port": 443,
+   "latency_ms": 669,
+   "speed_mbps": 5.7,
+   "country": "IE",
+   "id": "a0aee50ea6ac",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 671ms | 5.1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "jdwacdi.cvewfjg.shop",
+   "port": 443,
+   "latency_ms": 671,
    "speed_mbps": 5.1,
    "country": "DE",
-   "id": "40b5dcddc45b"
+   "id": "dcf3ed90a520",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇧🇬 BG | 714ms | 4.9Mbps | VLESS-REALITY",
+   "name": "🇳🇱 NL | 673ms | 1.8Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "45.137.201.245",
+   "host": "146.103.124.79",
    "port": 443,
-   "latency_ms": 714,
-   "speed_mbps": 4.9,
-   "country": "BG",
-   "id": "531d701ae2a7"
+   "latency_ms": 673,
+   "speed_mbps": 1.8,
+   "country": "NL",
+   "id": "473d3cdd19a6",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇵🇱 PL | 724ms | 5.7Mbps | VLESS-REALITY",
+   "name": "🇸🇪 SE | 675ms | 5.1Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "82.41.188.200",
+   "host": "187.54.11.229",
    "port": 443,
-   "latency_ms": 724,
-   "speed_mbps": 5.7,
+   "latency_ms": 675,
+   "speed_mbps": 5.1,
+   "country": "SE",
+   "id": "30f96ff215d9",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 683ms | 4.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "206.206.78.36",
+   "port": 443,
+   "latency_ms": 683,
+   "speed_mbps": 4.7,
+   "country": "SG",
+   "id": "276b38d8f712",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 684ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "152.69.199.75",
+   "port": 443,
+   "latency_ms": 684,
+   "speed_mbps": null,
+   "country": null,
+   "id": "a877d77a736a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇪🇸 ES | 685ms | 4.5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "212.227.41.13",
+   "port": 443,
+   "latency_ms": 685,
+   "speed_mbps": 4.5,
+   "country": "ES",
+   "id": "36ccc1eb36e0",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 685ms | 5.3Mbps | VLESS-XHTTP",
+   "type": "VLESS-XHTTP",
+   "host": "91.107.191.188",
+   "port": 443,
+   "latency_ms": 685,
+   "speed_mbps": 5.3,
+   "country": "DE",
+   "id": "3749daec3307",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇵🇱 PL | 696ms | 5.4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "82.24.154.215",
+   "port": 443,
+   "latency_ms": 696,
+   "speed_mbps": 5.4,
    "country": "PL",
-   "id": "824de1995e8e"
+   "id": "135f44986987",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇫🇮 FI | 732ms | 4.8Mbps | VLESS-REALITY",
+   "name": "🇩🇪 DE | 696ms | 5.3Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "78.40.209.238",
+   "host": "91.98.98.152",
    "port": 443,
-   "latency_ms": 732,
+   "latency_ms": 696,
+   "speed_mbps": 5.3,
+   "country": "DE",
+   "id": "fcaa15d57c7a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇮 FI | 699ms | 4.8Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "31.76.8.248",
+   "port": 443,
+   "latency_ms": 699,
    "speed_mbps": 4.8,
    "country": "FI",
-   "id": "4f074534b5b3"
+   "id": "21250a1e6215",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇧🇾 BY | 734ms | 4.7Mbps | VLESS-REALITY",
+   "name": "🇭🇰 HK | 702ms | 5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "181.215.18.22",
+   "port": 443,
+   "latency_ms": 702,
+   "speed_mbps": 5.0,
+   "country": "HK",
+   "id": "2602cdb49d60",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 714ms | 4.2Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "164.37.224.245",
+   "port": 443,
+   "latency_ms": 714,
+   "speed_mbps": 4.2,
+   "country": "NL",
+   "id": "7652c0439579",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇪 SE | 715ms | 4.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "79.108.164.182",
+   "port": 443,
+   "latency_ms": 715,
+   "speed_mbps": 4.7,
+   "country": "SE",
+   "id": "05b97dd2e2fb",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇧🇾 BY | 719ms | 4.9Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "80.71.159.84",
    "port": 443,
-   "latency_ms": 734,
-   "speed_mbps": 4.7,
+   "latency_ms": 719,
+   "speed_mbps": 4.9,
    "country": "BY",
-   "id": "62435f213dfc"
+   "id": "62435f213dfc",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇵🇱 PL | 734ms | 5.8Mbps | VLESS-REALITY",
+   "name": "🇸🇪 SE | 719ms | 5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "se-video.lalibobi.online",
+   "port": 443,
+   "latency_ms": 719,
+   "speed_mbps": 5.0,
+   "country": "SE",
+   "id": "7b086405e2af",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 723ms | 4.8Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "142.249.63.51",
+   "port": 443,
+   "latency_ms": 723,
+   "speed_mbps": 4.8,
+   "country": "SG",
+   "id": "9eb4f0883f92",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇧🇬 BG | 731ms | 4.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "45.137.201.245",
+   "port": 443,
+   "latency_ms": 731,
+   "speed_mbps": 4.7,
+   "country": "BG",
+   "id": "531d701ae2a7",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇵🇱 PL | 734ms | 5.6Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "82.24.154.217",
    "port": 443,
    "latency_ms": 734,
-   "speed_mbps": 5.8,
-   "country": "PL",
-   "id": "1f6189c94006"
-  },
-  {
-   "name": "🇷🇴 RO | 739ms | 5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "85.90.196.146",
-   "port": 443,
-   "latency_ms": 739,
-   "speed_mbps": 5.0,
-   "country": "RO",
-   "id": "ad6dda45b4da"
-  },
-  {
-   "name": "🇵🇱 PL | 740ms | 5.1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "95.85.253.199",
-   "port": 443,
-   "latency_ms": 740,
-   "speed_mbps": 5.1,
-   "country": "PL",
-   "id": "750c2b968f6b"
-  },
-  {
-   "name": "🇫🇷 FR | 742ms | 5.2Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "185.253.118.245",
-   "port": 443,
-   "latency_ms": 742,
-   "speed_mbps": 5.2,
-   "country": "FR",
-   "id": "8473cb2ba5e9"
-  },
-  {
-   "name": "🇸🇬 SG | 742ms | 4.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "66.90.116.78",
-   "port": 443,
-   "latency_ms": 742,
-   "speed_mbps": 4.6,
-   "country": "SG",
-   "id": "0fee4a59bcf6"
-  },
-  {
-   "name": "🇳🇱 NL | 745ms | 4.7Mbps | VLESS-GRPC",
-   "type": "VLESS-GRPC",
-   "host": "31.58.191.73",
-   "port": 443,
-   "latency_ms": 745,
-   "speed_mbps": 4.7,
-   "country": "NL",
-   "id": "96cbb0b8da86"
-  },
-  {
-   "name": "🇸🇬 SG | 750ms | 3.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "142.249.63.51",
-   "port": 443,
-   "latency_ms": 750,
-   "speed_mbps": 3.6,
-   "country": "SG",
-   "id": "9eb4f0883f92"
-  },
-  {
-   "name": "🇸🇬 SG | 751ms | 4.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "206.206.78.36",
-   "port": 443,
-   "latency_ms": 751,
-   "speed_mbps": 4.6,
-   "country": "SG",
-   "id": "276b38d8f712"
-  },
-  {
-   "name": "🇳🇱 NL | 764ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "212.34.144.235",
-   "port": 443,
-   "latency_ms": 764,
-   "speed_mbps": null,
-   "country": "NL",
-   "id": "f865acef4280"
-  },
-  {
-   "name": "🇵🇱 PL | 774ms | 5.1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "pl1.motherstifler.ru",
-   "port": 443,
-   "latency_ms": 774,
-   "speed_mbps": 5.1,
-   "country": "PL",
-   "id": "c21dd302eaea"
-  },
-  {
-   "name": "🇬🇷 GR | 777ms | 4.8Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "85.90.197.220",
-   "port": 443,
-   "latency_ms": 777,
-   "speed_mbps": 4.8,
-   "country": "GR",
-   "id": "ea1e8bbf7c87"
-  },
-  {
-   "name": "🇳🇱 NL | 780ms | 4.4Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "nl-globalcdn.msemse.ru",
-   "port": 443,
-   "latency_ms": 780,
-   "speed_mbps": 4.4,
-   "country": "NL",
-   "id": "fe9248b42e71"
-  },
-  {
-   "name": "🇯🇵 JP | 781ms | 7.3Mbps | VLESS-GRPC",
-   "type": "VLESS-GRPC",
-   "host": "104.16.183.101",
-   "port": 443,
-   "latency_ms": 781,
-   "speed_mbps": 7.3,
-   "country": "JP",
-   "id": "c0ecbf3efa4d"
-  },
-  {
-   "name": "🇸🇪 SE | 781ms | 4.2Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "79.182.72.230",
-   "port": 443,
-   "latency_ms": 781,
-   "speed_mbps": 4.2,
-   "country": "SE",
-   "id": "0f0d335b0738"
-  },
-  {
-   "name": "🇫🇮 FI | 788ms | 5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "66.151.34.234",
-   "port": 443,
-   "latency_ms": 788,
-   "speed_mbps": 5.0,
-   "country": "FI",
-   "id": "8e8535e28e86"
-  },
-  {
-   "name": "🇭🇰 HK | 793ms | 3.2Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "img-29d73751.edgestore.info",
-   "port": 443,
-   "latency_ms": 793,
-   "speed_mbps": 3.2,
-   "country": "HK",
-   "id": "78d9d02756b5"
-  },
-  {
-   "name": "🇨🇭 CH | 800ms | 4.9Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "ch.jokervpn.space",
-   "port": 443,
-   "latency_ms": 800,
-   "speed_mbps": 4.9,
-   "country": "CH",
-   "id": "110f8e17bc1a"
-  },
-  {
-   "name": "🇯🇵 JP | 811ms | 2.9Mbps | VLESS-GRPC",
-   "type": "VLESS-GRPC",
-   "host": "172.67.192.112",
-   "port": 443,
-   "latency_ms": 811,
-   "speed_mbps": 2.9,
-   "country": "JP",
-   "id": "9b6b5205a109"
-  },
-  {
-   "name": "🇺🇸 US | 816ms | 3.3Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "104.16.72.30",
-   "port": 443,
-   "latency_ms": 816,
-   "speed_mbps": 3.3,
-   "country": "US",
-   "id": "077cd91fd398"
-  },
-  {
-   "name": "🇵🇱 PL | 816ms | 5.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "82.24.154.215",
-   "port": 443,
-   "latency_ms": 816,
    "speed_mbps": 5.6,
    "country": "PL",
-   "id": "135f44986987"
+   "id": "1f6189c94006",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 820ms | 5.3Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "13.33.53.50",
-   "port": 443,
-   "latency_ms": 820,
-   "speed_mbps": 5.3,
-   "country": "DE",
-   "id": "cc499ac288af"
-  },
-  {
-   "name": "🇺🇸 US | 822ms | 4.2Mbps | VMESS-WS",
-   "type": "VMESS-WS",
-   "host": "104.27.0.1",
-   "port": 443,
-   "latency_ms": 822,
-   "speed_mbps": 4.2,
-   "country": "US",
-   "id": "c235bf9a86d6"
-  },
-  {
-   "name": "🇫🇷 FR | 822ms | 5.1Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "108.138.42.128",
-   "port": 443,
-   "latency_ms": 822,
-   "speed_mbps": 5.1,
-   "country": "FR",
-   "id": "0d5e1eec59f4"
-  },
-  {
-   "name": "🇸🇬 SG | 823ms | 2.2Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "140.245.113.33",
-   "port": 443,
-   "latency_ms": 823,
-   "speed_mbps": 2.2,
-   "country": "SG",
-   "id": "d79cc2867614"
-  },
-  {
-   "name": "🇩🇪 DE | 830ms | 5.5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "723670t.de25.rushfield.top",
-   "port": 443,
-   "latency_ms": 830,
-   "speed_mbps": 5.5,
-   "country": "DE",
-   "id": "4087a8a037f4"
-  },
-  {
-   "name": "🇩🇪 DE | 836ms | 4.7Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "balancer.davaibezbana.cc",
-   "port": 443,
-   "latency_ms": 836,
-   "speed_mbps": 4.7,
-   "country": "DE",
-   "id": "23776153aab4"
-  },
-  {
-   "name": "🇩🇪 DE | 841ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "193.181.218.67",
-   "port": 443,
-   "latency_ms": 841,
-   "speed_mbps": null,
-   "country": "DE",
-   "id": "c4fed50d818f"
-  },
-  {
-   "name": "🇸🇬 SG | 866ms | 4.1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "img-e277ecda.edgestore.info",
-   "port": 443,
-   "latency_ms": 866,
-   "speed_mbps": 4.1,
-   "country": "SG",
-   "id": "456bd6f44c4b"
-  },
-  {
-   "name": "🇩🇪 DE | 867ms | 1.9Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "91.199.147.41",
-   "port": 443,
-   "latency_ms": 867,
-   "speed_mbps": 1.9,
-   "country": "DE",
-   "id": "d2cee4b00c37"
-  },
-  {
-   "name": "🇵🇱 PL | 871ms | 6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "82.41.162.99",
-   "port": 443,
-   "latency_ms": 871,
-   "speed_mbps": 6.0,
-   "country": "PL",
-   "id": "83cb57edae65"
-  },
-  {
-   "name": "🇵🇱 PL | 882ms | 4.4Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "pola.amanservice.online",
-   "port": 443,
-   "latency_ms": 882,
-   "speed_mbps": 4.4,
-   "country": "PL",
-   "id": "d0727818e99f"
-  },
-  {
-   "name": "🇳🇱 NL | 885ms | 4.8Mbps | VLESS-HTTPUPGRADE",
-   "type": "VLESS-HTTPUPGRADE",
-   "host": "germanyhetz.onlineblog.ir",
-   "port": 443,
-   "latency_ms": 885,
-   "speed_mbps": 4.8,
-   "country": "NL",
-   "id": "2e847830a5a4"
-  },
-  {
-   "name": "🇳🇱 NL | 887ms | 4.3Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "91.132.190.191",
-   "port": 443,
-   "latency_ms": 887,
-   "speed_mbps": 4.3,
-   "country": "NL",
-   "id": "5f7a9d0855f9"
-  },
-  {
-   "name": "🇧🇷 BR | 889ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "43.174.195.1",
-   "port": 443,
-   "latency_ms": 889,
-   "speed_mbps": null,
-   "country": "BR",
-   "id": "b15226a69cb8"
-  },
-  {
-   "name": "🇩🇪 DE | 890ms | 6Mbps | TROJAN-WS",
-   "type": "TROJAN-WS",
-   "host": "http.dev",
-   "port": 443,
-   "latency_ms": 890,
-   "speed_mbps": 6.0,
-   "country": "DE",
-   "id": "89400b852636"
-  },
-  {
-   "name": "🇸🇬 SG | 894ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "103.69.128.221",
-   "port": 443,
-   "latency_ms": 894,
-   "speed_mbps": null,
-   "country": "SG",
-   "id": "9bd55dec57e4"
-  },
-  {
-   "name": "🇸🇪 SE | 894ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "195.123.210.147",
-   "port": 443,
-   "latency_ms": 894,
-   "speed_mbps": null,
-   "country": "SE",
-   "id": "3cb7b5db2e78"
-  },
-  {
-   "name": "🇳🇱 NL | 895ms | 5.2Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "48.102.167.68",
-   "port": 443,
-   "latency_ms": 895,
-   "speed_mbps": 5.2,
-   "country": "NL",
-   "id": "a076122ff43a"
-  },
-  {
-   "name": "🇫🇮 FI | 899ms | 4.4Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "85.192.34.215",
-   "port": 443,
-   "latency_ms": 899,
-   "speed_mbps": 4.4,
-   "country": "FI",
-   "id": "80d3cb9083d7"
-  },
-  {
-   "name": "🇵🇱 PL | 902ms | 4.5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "4d6052t.pl9.pellwick.top",
-   "port": 443,
-   "latency_ms": 902,
-   "speed_mbps": 4.5,
-   "country": "PL",
-   "id": "71607aa7b5ba"
-  },
-  {
-   "name": "🇩🇰 DK | 918ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "193.180.209.28",
-   "port": 443,
-   "latency_ms": 918,
-   "speed_mbps": null,
-   "country": "DK",
-   "id": "6e16dc3f46c5"
-  },
-  {
-   "name": "🇩🇪 DE | 924ms | 4.3Mbps | VLESS-XHTTP",
-   "type": "VLESS-XHTTP",
-   "host": "79.174.92.155",
-   "port": 443,
-   "latency_ms": 924,
-   "speed_mbps": 4.3,
-   "country": "DE",
-   "id": "dc8d546abcb7"
-  },
-  {
-   "name": "🇳🇱 NL | 925ms | 2.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "164.37.224.51",
-   "port": 443,
-   "latency_ms": 925,
-   "speed_mbps": 2.6,
-   "country": "NL",
-   "id": "713410f472f1"
-  },
-  {
-   "name": "🇳🇱 NL | 927ms | 3.9Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "81.26.186.53",
-   "port": 443,
-   "latency_ms": 927,
-   "speed_mbps": 3.9,
-   "country": "NL",
-   "id": "0de12da0966a"
-  },
-  {
-   "name": "🇳🇱 NL | 946ms | 3.9Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "monitor-142.trassa54.rest",
-   "port": 443,
-   "latency_ms": 946,
-   "speed_mbps": 3.9,
-   "country": "NL",
-   "id": "9505ef1fda22"
-  },
-  {
-   "name": "🌐 Unknown | 949ms | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "78.159.240.192",
-   "port": 443,
-   "latency_ms": 949,
-   "speed_mbps": null,
-   "country": null,
-   "id": "63c13c5e1e46"
-  },
-  {
-   "name": "🇳🇱 NL | 953ms | 2.3Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "45.149.12.38",
-   "port": 443,
-   "latency_ms": 953,
-   "speed_mbps": 2.3,
-   "country": "NL",
-   "id": "feab31d93c96"
-  },
-  {
-   "name": "🇸🇬 SG | 963ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "43.160.254.163",
-   "port": 443,
-   "latency_ms": 963,
-   "speed_mbps": null,
-   "country": "SG",
-   "id": "19a64606cc0f"
-  },
-  {
-   "name": "🇸🇪 SE | 967ms | 3.9Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "ad3b88t.se5.h1clayd.shop",
-   "port": 443,
-   "latency_ms": 967,
-   "speed_mbps": 3.9,
-   "country": "SE",
-   "id": "66fe153bf967"
-  },
-  {
-   "name": "🌐 Unknown | 975ms | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "3ac64dg.msk5.hopnode.icu",
-   "port": 443,
-   "latency_ms": 975,
-   "speed_mbps": null,
-   "country": null,
-   "id": "33064e58d5f0"
-  },
-  {
-   "name": "🇯🇵 JP | 978ms | 3Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "172.66.44.95",
-   "port": 443,
-   "latency_ms": 978,
-   "speed_mbps": 3.0,
-   "country": "JP",
-   "id": "b3e90a5d8cec"
-  },
-  {
-   "name": "🇸🇬 SG | 985ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "159.223.71.229",
-   "port": 443,
-   "latency_ms": 985,
-   "speed_mbps": null,
-   "country": "SG",
-   "id": "8f4237630f84"
-  },
-  {
-   "name": "🇳🇱 NL | 1004ms | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "72.56.4.84",
-   "port": 443,
-   "latency_ms": 1004,
-   "speed_mbps": null,
-   "country": "NL",
-   "id": "f9d13de11547"
-  },
-  {
-   "name": "🇧🇬 BG | 1005ms | 3.8Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "bl3-mwscloud.msemse.ru",
-   "port": 443,
-   "latency_ms": 1005,
-   "speed_mbps": 3.8,
-   "country": "BG",
-   "id": "f3d50135c03b"
-  },
-  {
-   "name": "🇮🇳 IN | 1037ms | 3.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "178.212.35.198",
-   "port": 443,
-   "latency_ms": 1037,
-   "speed_mbps": 3.6,
-   "country": "IN",
-   "id": "60b95ef1a692"
-  },
-  {
-   "name": "🇩🇪 DE | 1055ms | 3.9Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "212.109.218.189",
-   "port": 443,
-   "latency_ms": 1055,
-   "speed_mbps": 3.9,
-   "country": "DE",
-   "id": "35c801fcc157"
-  },
-  {
-   "name": "🇸🇬 SG | 1057ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "161.118.250.135",
-   "port": 443,
-   "latency_ms": 1057,
-   "speed_mbps": null,
-   "country": "SG",
-   "id": "1e135eac4412"
-  },
-  {
-   "name": "🇧🇬 BG | 1058ms | 2.5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "bl2-mwscloud.msemse.ru",
-   "port": 443,
-   "latency_ms": 1058,
-   "speed_mbps": 2.5,
-   "country": "BG",
-   "id": "e34eda28d2d1"
-  },
-  {
-   "name": "🇸🇬 SG | 1059ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "149.118.146.66",
-   "port": 443,
-   "latency_ms": 1059,
-   "speed_mbps": null,
-   "country": "SG",
-   "id": "f7676f3e5f40"
-  },
-  {
-   "name": "🇫🇮 FI | 1061ms | 4.1Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "fl7919.cdn-video.pro",
-   "port": 443,
-   "latency_ms": 1061,
-   "speed_mbps": 4.1,
-   "country": "FI",
-   "id": "c1c7459d50dc"
-  },
-  {
-   "name": "🌐 Unknown | 1080ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "203.202.232.110",
-   "port": 443,
-   "latency_ms": 1080,
-   "speed_mbps": null,
-   "country": null,
-   "id": "544244bdd98c"
-  },
-  {
-   "name": "🇩🇪 DE | 1099ms | 3.8Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "84.38.184.32",
-   "port": 443,
-   "latency_ms": 1099,
-   "speed_mbps": 3.8,
-   "country": "DE",
-   "id": "91476bb6dd75"
-  },
-  {
-   "name": "🌐 Unknown | 1103ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "31.97.58.104",
-   "port": 443,
-   "latency_ms": 1103,
-   "speed_mbps": null,
-   "country": null,
-   "id": "38680e94620c"
-  },
-  {
-   "name": "🌐 Unknown | 1106ms | VLESS-XHTTP",
-   "type": "VLESS-XHTTP",
-   "host": "185.72.146.230",
-   "port": 443,
-   "latency_ms": 1106,
-   "speed_mbps": null,
-   "country": null,
-   "id": "01515c09b6c6"
-  },
-  {
-   "name": "🇫🇮 FI | 1106ms | 3.8Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "cdn.dobrotogether.fun",
-   "port": 443,
-   "latency_ms": 1106,
-   "speed_mbps": 3.8,
-   "country": "FI",
-   "id": "a8d543120aae"
-  },
-  {
-   "name": "🇳🇱 NL | 1109ms | 1.7Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "195.206.235.163",
-   "port": 443,
-   "latency_ms": 1109,
-   "speed_mbps": 1.7,
-   "country": "NL",
-   "id": "580c397d5d1d"
-  },
-  {
-   "name": "🇪🇪 EE | 1125ms | TROJAN-GRPC",
-   "type": "TROJAN-GRPC",
-   "host": "78.40.209.171",
-   "port": 443,
-   "latency_ms": 1125,
-   "speed_mbps": null,
-   "country": "EE",
-   "id": "4782400e64f4"
-  },
-  {
-   "name": "🇫🇮 FI | 1140ms | 4Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "91.215.42.128",
-   "port": 443,
-   "latency_ms": 1140,
-   "speed_mbps": 4.0,
-   "country": "FI",
-   "id": "fc77d26bf924"
-  },
-  {
-   "name": "🌐 Unknown | 1144ms | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "93.115.240.120",
-   "port": 443,
-   "latency_ms": 1144,
-   "speed_mbps": null,
-   "country": null,
-   "id": "304ad21de789"
-  },
-  {
-   "name": "🇴🇲 OM | 1147ms | 3.1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "38.54.116.85",
-   "port": 443,
-   "latency_ms": 1147,
-   "speed_mbps": 3.1,
-   "country": "OM",
-   "id": "4aa228097b71"
-  },
-  {
-   "name": "🇵🇭 PH | 1212ms | 0.7Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "149.104.109.145",
-   "port": 443,
-   "latency_ms": 1212,
-   "speed_mbps": 0.7,
-   "country": "PH",
-   "id": "2ccdb77746e0"
-  },
-  {
-   "name": "🇳🇱 NL | 1246ms | 2Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "45.95.232.233",
-   "port": 443,
-   "latency_ms": 1246,
-   "speed_mbps": 2.0,
-   "country": "NL",
-   "id": "8f23cc304736"
-  },
-  {
-   "name": "🇩🇪 DE | 1250ms | 5.4Mbps | VLESS-XHTTP",
+   "name": "🇩🇪 DE | 734ms | 4.5Mbps | VLESS-XHTTP",
    "type": "VLESS-XHTTP",
    "host": "img.lumenassets.top",
    "port": 443,
-   "latency_ms": 1250,
-   "speed_mbps": 5.4,
+   "latency_ms": 734,
+   "speed_mbps": 4.5,
    "country": "DE",
-   "id": "f2da94c559d7"
+   "id": "f2da94c559d7",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 1252ms | 3.9Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "cdn.playremote.stream",
-   "port": 443,
-   "latency_ms": 1252,
-   "speed_mbps": 3.9,
-   "country": "NL",
-   "id": "24b0b83b58f8"
-  },
-  {
-   "name": "🇳🇱 NL | 1261ms | 1.4Mbps | VLESS-REALITY",
+   "name": "🇫🇷 FR | 737ms | 5.1Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "79.182.70.220",
+   "host": "185.253.116.84",
    "port": 443,
-   "latency_ms": 1261,
-   "speed_mbps": 1.4,
-   "country": "NL",
-   "id": "466d4c1e2a74"
+   "latency_ms": 737,
+   "speed_mbps": 5.1,
+   "country": "FR",
+   "id": "3fb5d9d2f8b2",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🌐 Unknown | 1270ms | VLESS-REALITY",
+   "name": "🇵🇱 PL | 737ms | 4.9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "95.85.253.199",
+   "port": 443,
+   "latency_ms": 737,
+   "speed_mbps": 4.9,
+   "country": "PL",
+   "id": "750c2b968f6b",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇦🇹 AT | 738ms | 5.3Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "66.90.106.210",
+   "port": 443,
+   "latency_ms": 738,
+   "speed_mbps": 5.3,
+   "country": "AT",
+   "id": "cde598637120",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 749ms | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "92.243.66.100",
    "port": 443,
-   "latency_ms": 1270,
+   "latency_ms": 749,
    "speed_mbps": null,
    "country": null,
-   "id": "efc1a297eb53"
+   "id": "efc1a297eb53",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 1273ms | 5.7Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "151.241.173.79",
+   "name": "🇬🇧 GB | 750ms | 4.9Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "51.24.252.205",
    "port": 443,
-   "latency_ms": 1273,
-   "speed_mbps": 5.7,
-   "country": "DE",
-   "id": "fc3d115b3edd"
+   "latency_ms": 750,
+   "speed_mbps": 4.9,
+   "country": "GB",
+   "id": "8cb1aecfb78b",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇫🇮 FI | 1299ms | 5.2Mbps | VLESS-REALITY",
+   "name": "🇳🇱 NL | 755ms | 4.9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "48.102.167.68",
+   "port": 443,
+   "latency_ms": 755,
+   "speed_mbps": 4.9,
+   "country": "NL",
+   "id": "a076122ff43a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇱🇻 LV | 755ms | 4.9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "72.56.53.26",
+   "port": 443,
+   "latency_ms": 755,
+   "speed_mbps": 4.9,
+   "country": "LV",
+   "id": "5355870d170e",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇮 FI | 758ms | 2.9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "78.40.209.238",
+   "port": 443,
+   "latency_ms": 758,
+   "speed_mbps": 2.9,
+   "country": "FI",
+   "id": "4f074534b5b3",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 765ms | 4.2Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "104.16.72.30",
+   "port": 443,
+   "latency_ms": 765,
+   "speed_mbps": 4.2,
+   "country": "US",
+   "id": "077cd91fd398",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 766ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "103.69.128.221",
+   "port": 443,
+   "latency_ms": 766,
+   "speed_mbps": null,
+   "country": "SG",
+   "id": "9bd55dec57e4",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 766ms | 4.9Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "3.69.57.134",
+   "port": 443,
+   "latency_ms": 766,
+   "speed_mbps": 4.9,
+   "country": "DE",
+   "id": "40b5dcddc45b",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 768ms | 4.4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "66.90.116.78",
+   "port": 443,
+   "latency_ms": 768,
+   "speed_mbps": 4.4,
+   "country": "SG",
+   "id": "0fee4a59bcf6",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇧🇬 BG | 772ms | 4.5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "217.12.210.29",
+   "port": 443,
+   "latency_ms": 772,
+   "speed_mbps": 4.5,
+   "country": "BG",
+   "id": "62e3df6205bd",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇷🇴 RO | 777ms | 4.4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "187.54.9.135",
+   "port": 443,
+   "latency_ms": 777,
+   "speed_mbps": 4.4,
+   "country": "RO",
+   "id": "88503c96ab9c",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇬🇷 GR | 778ms | 4.5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "85.90.197.220",
+   "port": 443,
+   "latency_ms": 778,
+   "speed_mbps": 4.5,
+   "country": "GR",
+   "id": "ea1e8bbf7c87",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇮 FI | 781ms | 3.8Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "ss.u1.1tut1.click",
+   "port": 443,
+   "latency_ms": 781,
+   "speed_mbps": 3.8,
+   "country": "FI",
+   "id": "b495d052b339",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 784ms | 5.2Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "13.33.53.47",
+   "port": 443,
+   "latency_ms": 784,
+   "speed_mbps": 5.2,
+   "country": "DE",
+   "id": "a1acff35a153",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇷 FR | 784ms | 4.2Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "185.253.118.245",
+   "port": 443,
+   "latency_ms": 784,
+   "speed_mbps": 4.2,
+   "country": "FR",
+   "id": "8473cb2ba5e9",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇮 FI | 784ms | 4.8Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "193.233.23.187",
    "port": 443,
-   "latency_ms": 1299,
-   "speed_mbps": 5.2,
+   "latency_ms": 784,
+   "speed_mbps": 4.8,
    "country": "FI",
-   "id": "5e7713361126"
+   "id": "5e7713361126",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 1314ms | 4.7Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "45.154.244.45",
-   "port": 443,
-   "latency_ms": 1314,
-   "speed_mbps": 4.7,
-   "country": "NL",
-   "id": "95567e75283b"
-  },
-  {
-   "name": "🇳🇱 NL | 1318ms | 1.5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "13.141.36.10",
-   "port": 443,
-   "latency_ms": 1318,
-   "speed_mbps": 1.5,
-   "country": "NL",
-   "id": "136b02b79e7b"
-  },
-  {
-   "name": "🇳🇱 NL | 1326ms | 1.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "79.182.39.135",
-   "port": 443,
-   "latency_ms": 1326,
-   "speed_mbps": 1.6,
-   "country": "NL",
-   "id": "df2f5d9a9c76"
-  },
-  {
-   "name": "🇬🇧 GB | 1352ms | 3.1Mbps | VLESS-WS",
+   "name": "🇩🇪 DE | 787ms | 5.3Mbps | VLESS-WS",
    "type": "VLESS-WS",
-   "host": "82.202.183.10",
+   "host": "13.33.53.41",
    "port": 443,
-   "latency_ms": 1352,
-   "speed_mbps": 3.1,
-   "country": "GB",
-   "id": "0292680c2001"
+   "latency_ms": 787,
+   "speed_mbps": 5.3,
+   "country": "DE",
+   "id": "fa375efdbfcc",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇺🇸 US | 1393ms | 2.5Mbps | VLESS-REALITY",
+   "name": "🇵🇱 PL | 798ms | 5.5Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "179.254.115.111",
+   "host": "82.41.188.200",
    "port": 443,
-   "latency_ms": 1393,
-   "speed_mbps": 2.5,
-   "country": "US",
-   "id": "88bf01ee158a"
-  },
-  {
-   "name": "🇸🇬 SG | 1430ms | 0.4Mbps | VLESS-WS",
-   "type": "VLESS-WS",
-   "host": "104.19.0.1",
-   "port": 443,
-   "latency_ms": 1430,
-   "speed_mbps": 0.4,
-   "country": "SG",
-   "id": "ed0f2c90ae27"
-  },
-  {
-   "name": "🇫🇷 FR | 1538ms | 4.9Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "161.97.160.224",
-   "port": 443,
-   "latency_ms": 1538,
-   "speed_mbps": 4.9,
-   "country": "FR",
-   "id": "1611ddb50da5"
-  },
-  {
-   "name": "🇳🇱 NL | 1541ms | 1.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "15b171g.nl7.h1clayd.click",
-   "port": 443,
-   "latency_ms": 1541,
-   "speed_mbps": 1.6,
-   "country": "NL",
-   "id": "4a6dc42018d6"
-  },
-  {
-   "name": "🇳🇱 NL | 1545ms | 1.6Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "13.141.37.212",
-   "port": 443,
-   "latency_ms": 1545,
-   "speed_mbps": 1.6,
-   "country": "NL",
-   "id": "516a1cbac8e5"
-  },
-  {
-   "name": "🇺🇸 US | 1566ms | 3.7Mbps | VMESS-WS",
-   "type": "VMESS-WS",
-   "host": "172.64.229.21",
-   "port": 443,
-   "latency_ms": 1566,
-   "speed_mbps": 3.7,
-   "country": "US",
-   "id": "770c91970f34"
-  },
-  {
-   "name": "🌐 Unknown | 1576ms | 0.2Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "9a7c6ct.msk5.hopnode.icu",
-   "port": 443,
-   "latency_ms": 1576,
-   "speed_mbps": 0.2,
-   "country": null,
-   "id": "b56429f73fdf"
-  },
-  {
-   "name": "🇳🇱 NL | 1699ms | 1.2Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "5d0319t.nl7.h1clayd.click",
-   "port": 443,
-   "latency_ms": 1699,
-   "speed_mbps": 1.2,
-   "country": "NL",
-   "id": "7e2ed8a170fe"
-  },
-  {
-   "name": "🇳🇱 NL | 1704ms | 1.5Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "195.206.235.240",
-   "port": 443,
-   "latency_ms": 1704,
-   "speed_mbps": 1.5,
-   "country": "NL",
-   "id": "fb76071e426f"
-  },
-  {
-   "name": "🇨🇭 CH | 1713ms | 2.7Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "50.117.15.225",
-   "port": 443,
-   "latency_ms": 1713,
-   "speed_mbps": 2.7,
-   "country": "CH",
-   "id": "739b80aacd7b"
-  },
-  {
-   "name": "🇵🇱 PL | 1833ms | 1Mbps | VLESS-REALITY",
-   "type": "VLESS-REALITY",
-   "host": "pl.u1.1tut1.click",
-   "port": 443,
-   "latency_ms": 1833,
-   "speed_mbps": 1.0,
+   "latency_ms": 798,
+   "speed_mbps": 5.5,
    "country": "PL",
-   "id": "3b7319b2817c"
+   "id": "824de1995e8e",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇩🇪 DE | 1946ms | 5.1Mbps | VLESS-REALITY",
+   "name": "🇩🇪 DE | 820ms | 0.7Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "voucherportal.cleanfoodshop.org",
+   "port": 443,
+   "latency_ms": 820,
+   "speed_mbps": 0.7,
+   "country": "DE",
+   "id": "27acad8a406d",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇪🇪 EE | 821ms | TROJAN-GRPC",
+   "type": "TROJAN-GRPC",
+   "host": "78.40.209.171",
+   "port": 443,
+   "latency_ms": 821,
+   "speed_mbps": null,
+   "country": "EE",
+   "id": "4782400e64f4",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 821ms | TROJAN-WS",
+   "type": "TROJAN-WS",
+   "host": "http.dev",
+   "port": 443,
+   "latency_ms": 821,
+   "speed_mbps": null,
+   "country": null,
+   "id": "89400b852636",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇵🇱 PL | 826ms | 5.6Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "82.41.162.99",
+   "port": 443,
+   "latency_ms": 826,
+   "speed_mbps": 5.6,
+   "country": "PL",
+   "id": "83cb57edae65",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇪 SE | 829ms | 4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "79.182.72.230",
+   "port": 443,
+   "latency_ms": 829,
+   "speed_mbps": 4.0,
+   "country": "SE",
+   "id": "0f0d335b0738",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 844ms | 4.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "66.90.116.135",
+   "port": 443,
+   "latency_ms": 844,
+   "speed_mbps": 4.7,
+   "country": "SG",
+   "id": "04828a7ca3fb",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 850ms | 4.7Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "b555a3t.de17.dunmore.icu",
    "port": 443,
-   "latency_ms": 1946,
-   "speed_mbps": 5.1,
+   "latency_ms": 850,
+   "speed_mbps": 4.7,
    "country": "DE",
-   "id": "789e6291e558"
+   "id": "789e6291e558",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇺🇸 US | 2146ms | 8.6Mbps | VMESS-WS",
-   "type": "VMESS-WS",
-   "host": "cf.877771.xyz",
-   "port": 443,
-   "latency_ms": 2146,
-   "speed_mbps": 8.6,
-   "country": "US",
-   "id": "690f43142e40"
-  },
-  {
-   "name": "🌐 Unknown | 2310ms | 1Mbps | VLESS-REALITY",
+   "name": "🇩🇪 DE | 852ms | 4.6Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "151.243.137.69",
+   "host": "723670t.de25.rushfield.top",
    "port": 443,
-   "latency_ms": 2310,
-   "speed_mbps": 1.0,
-   "country": null,
-   "id": "ddc23a7bfbb1"
+   "latency_ms": 852,
+   "speed_mbps": 4.6,
+   "country": "DE",
+   "id": "4087a8a037f4",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇯🇵 JP | 2793ms | 2.1Mbps | VLESS-WS",
+   "name": "🇩🇪 DE | 853ms | 4.4Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "balancer.davaibezbana.cc",
+   "port": 443,
+   "latency_ms": 853,
+   "speed_mbps": 4.4,
+   "country": "DE",
+   "id": "23776153aab4",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇹🇷 TR | 858ms | 2.2Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "38.17.64.196",
+   "port": 443,
+   "latency_ms": 858,
+   "speed_mbps": 2.2,
+   "country": "TR",
+   "id": "274348eed888",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 875ms | 4.6Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "img-e277ecda.edgestore.info",
+   "port": 443,
+   "latency_ms": 875,
+   "speed_mbps": 4.6,
+   "country": "SG",
+   "id": "456bd6f44c4b",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 878ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "168.144.132.93",
+   "port": 443,
+   "latency_ms": 878,
+   "speed_mbps": null,
+   "country": "SG",
+   "id": "c8afbb6fd038",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 879ms | 4.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "leviko-nl1622.shopingggg.ir",
+   "port": 443,
+   "latency_ms": 879,
+   "speed_mbps": 4.7,
+   "country": "NL",
+   "id": "39e9ac79b937",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇪🇸 ES | 881ms | 4.9Mbps | VLESS-XHTTP",
+   "type": "VLESS-XHTTP",
+   "host": "es1.efv.me",
+   "port": 443,
+   "latency_ms": 881,
+   "speed_mbps": 4.9,
+   "country": "ES",
+   "id": "038d411a1014",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇷 FR | 882ms | 4.2Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "82.202.177.156",
+   "port": 443,
+   "latency_ms": 882,
+   "speed_mbps": 4.2,
+   "country": "FR",
+   "id": "4cee6c16b788",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 885ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "159.223.71.229",
+   "port": 443,
+   "latency_ms": 885,
+   "speed_mbps": null,
+   "country": "SG",
+   "id": "8f4237630f84",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇨🇭 CH | 886ms | 4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "79.182.72.14",
+   "port": 443,
+   "latency_ms": 886,
+   "speed_mbps": 4.0,
+   "country": "CH",
+   "id": "3c05c86c0c12",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇷 FR | 892ms | 4.7Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "108.138.42.128",
+   "port": 443,
+   "latency_ms": 892,
+   "speed_mbps": 4.7,
+   "country": "FR",
+   "id": "0d5e1eec59f4",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 894ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "104.27.110.37",
+   "port": 443,
+   "latency_ms": 894,
+   "speed_mbps": null,
+   "country": null,
+   "id": "4199003d746f",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 904ms | 4.7Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "13.33.53.50",
+   "port": 443,
+   "latency_ms": 904,
+   "speed_mbps": 4.7,
+   "country": "DE",
+   "id": "cc499ac288af",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇨🇭 CH | 904ms | 5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "ch.jokervpn.space",
+   "port": 443,
+   "latency_ms": 904,
+   "speed_mbps": 5.0,
+   "country": "CH",
+   "id": "110f8e17bc1a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇷🇴 RO | 906ms | 4.6Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "85.90.196.146",
+   "port": 443,
+   "latency_ms": 906,
+   "speed_mbps": 4.6,
+   "country": "RO",
+   "id": "ad6dda45b4da",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 912ms | 5.3Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "17c571x.de3.brisbyne.shop",
+   "port": 443,
+   "latency_ms": 912,
+   "speed_mbps": 5.3,
+   "country": "DE",
+   "id": "28880d507c9c",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 916ms | 4.5Mbps | VLESS-HTTPUPGRADE",
+   "type": "VLESS-HTTPUPGRADE",
+   "host": "germanyhetz.onlineblog.ir",
+   "port": 443,
+   "latency_ms": 916,
+   "speed_mbps": 4.5,
+   "country": "NL",
+   "id": "2e847830a5a4",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 921ms | 1.4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "140.245.113.33",
+   "port": 443,
+   "latency_ms": 921,
+   "speed_mbps": 1.4,
+   "country": "SG",
+   "id": "d79cc2867614",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇵🇱 PL | 921ms | 4.4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "pola.amanservice.online",
+   "port": 443,
+   "latency_ms": 921,
+   "speed_mbps": 4.4,
+   "country": "PL",
+   "id": "d0727818e99f",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇵🇱 PL | 932ms | 4.3Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "4d6052t.pl9.pellwick.top",
+   "port": 443,
+   "latency_ms": 932,
+   "speed_mbps": 4.3,
+   "country": "PL",
+   "id": "71607aa7b5ba",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇯🇵 JP | 940ms | 3.6Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "172.66.44.95",
+   "port": 443,
+   "latency_ms": 940,
+   "speed_mbps": 3.6,
+   "country": "JP",
+   "id": "b3e90a5d8cec",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 946ms | 3.9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "82.148.239.201",
+   "port": 443,
+   "latency_ms": 946,
+   "speed_mbps": 3.9,
+   "country": "DE",
+   "id": "c36e91e052d1",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 954ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "31.97.58.104",
+   "port": 443,
+   "latency_ms": 954,
+   "speed_mbps": null,
+   "country": null,
+   "id": "38680e94620c",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 959ms | 8.8Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "182.255.94.9",
+   "port": 443,
+   "latency_ms": 959,
+   "speed_mbps": 8.8,
+   "country": "US",
+   "id": "56dc7db89bfb",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 968ms | 0.4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "3ac64dg.msk5.hopnode.icu",
+   "port": 443,
+   "latency_ms": 968,
+   "speed_mbps": 0.4,
+   "country": null,
+   "id": "33064e58d5f0",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇮🇳 IN | 969ms | 1.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "178.212.35.198",
+   "port": 443,
+   "latency_ms": 969,
+   "speed_mbps": 1.7,
+   "country": "IN",
+   "id": "60b95ef1a692",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 969ms | 3.1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "nl-globalcdn.msemse.ru",
+   "port": 443,
+   "latency_ms": 969,
+   "speed_mbps": 3.1,
+   "country": "NL",
+   "id": "fe9248b42e71",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 977ms | 3.8Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "91.132.190.191",
+   "port": 443,
+   "latency_ms": 977,
+   "speed_mbps": 3.8,
+   "country": "NL",
+   "id": "5f7a9d0855f9",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 990ms | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "78.159.240.192",
+   "port": 443,
+   "latency_ms": 990,
+   "speed_mbps": null,
+   "country": null,
+   "id": "63c13c5e1e46",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇰 DK | 994ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "193.180.209.28",
+   "port": 443,
+   "latency_ms": 994,
+   "speed_mbps": null,
+   "country": "DK",
+   "id": "6e16dc3f46c5",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇧🇷 BR | 1019ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "43.174.195.1",
+   "port": 443,
+   "latency_ms": 1019,
+   "speed_mbps": null,
+   "country": "BR",
+   "id": "b15226a69cb8",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 1052ms | 4.2Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "91.199.147.41",
+   "port": 443,
+   "latency_ms": 1052,
+   "speed_mbps": 4.2,
+   "country": "DE",
+   "id": "d2cee4b00c37",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇯🇵 JP | 1053ms | 1.4Mbps | VLESS-WS",
    "type": "VLESS-WS",
    "host": "104.21.34.106",
    "port": 443,
-   "latency_ms": 2793,
-   "speed_mbps": 2.1,
+   "latency_ms": 1053,
+   "speed_mbps": 1.4,
    "country": "JP",
-   "id": "fc6217ee22fe"
+   "id": "fc6217ee22fe",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 3000ms | 1Mbps | VLESS-REALITY",
+   "name": "🇫🇷 FR | 1054ms | 5Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
-   "host": "9.247.54.228",
+   "host": "161.97.160.224",
    "port": 443,
-   "latency_ms": 3000,
-   "speed_mbps": 1.0,
-   "country": "NL",
-   "id": "957393c8b5ce"
+   "latency_ms": 1054,
+   "speed_mbps": 5.0,
+   "country": "FR",
+   "id": "1611ddb50da5",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 3396ms | 1Mbps | VLESS-REALITY",
+   "name": "🇺🇸 US | 1064ms | 1.1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "38.55.146.72",
+   "port": 443,
+   "latency_ms": 1064,
+   "speed_mbps": 1.1,
+   "country": "US",
+   "id": "a144a53c5f88",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇪 SE | 1084ms | 3.5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "ad3b88t.se5.h1clayd.shop",
+   "port": 443,
+   "latency_ms": 1084,
+   "speed_mbps": 3.5,
+   "country": "SE",
+   "id": "66fe153bf967",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 1087ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "203.202.232.110",
+   "port": 443,
+   "latency_ms": 1087,
+   "speed_mbps": null,
+   "country": null,
+   "id": "544244bdd98c",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 1091ms | 3.7Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "45.149.12.38",
+   "port": 443,
+   "latency_ms": 1091,
+   "speed_mbps": 3.7,
+   "country": "NL",
+   "id": "feab31d93c96",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇮 FI | 1103ms | 3.2Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "85.192.34.215",
+   "port": 443,
+   "latency_ms": 1103,
+   "speed_mbps": 3.2,
+   "country": "FI",
+   "id": "80d3cb9083d7",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇧🇬 BG | 1103ms | 3.6Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "bl2-mwscloud.msemse.ru",
+   "port": 443,
+   "latency_ms": 1103,
+   "speed_mbps": 3.6,
+   "country": "BG",
+   "id": "e34eda28d2d1",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇮 FI | 1112ms | 4.1Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "91.215.42.128",
+   "port": 443,
+   "latency_ms": 1112,
+   "speed_mbps": 4.1,
+   "country": "FI",
+   "id": "fc77d26bf924",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇫🇮 FI | 1133ms | 4Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "fl7919.cdn-video.pro",
+   "port": 443,
+   "latency_ms": 1133,
+   "speed_mbps": 4.0,
+   "country": "FI",
+   "id": "c1c7459d50dc",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇪🇸 ES | 1142ms | 4.2Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "b99f90x.es2.hopnode.icu",
+   "port": 443,
+   "latency_ms": 1142,
+   "speed_mbps": 4.2,
+   "country": "ES",
+   "id": "1a132b5e0fd4",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇵🇱 PL | 1150ms | 3.3Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "cdn.playremote.stream",
+   "port": 443,
+   "latency_ms": 1150,
+   "speed_mbps": 3.3,
+   "country": "PL",
+   "id": "24b0b83b58f8",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 1154ms | 3.4Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "cdn.dobrotogether.fun",
+   "port": 443,
+   "latency_ms": 1154,
+   "speed_mbps": 3.4,
+   "country": "NL",
+   "id": "a8d543120aae",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇧🇬 BG | 1170ms | 4.3Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "bl3-mwscloud.msemse.ru",
+   "port": 443,
+   "latency_ms": 1170,
+   "speed_mbps": 4.3,
+   "country": "BG",
+   "id": "f3d50135c03b",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇭🇰 HK | 1180ms | 1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "img-29d73751.edgestore.info",
+   "port": 443,
+   "latency_ms": 1180,
+   "speed_mbps": 1.0,
+   "country": "HK",
+   "id": "78d9d02756b5",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 1195ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "93.115.240.120",
+   "port": 443,
+   "latency_ms": 1195,
+   "speed_mbps": null,
+   "country": null,
+   "id": "304ad21de789",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇭🇰 HK | 1262ms | 1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "82.25.46.58",
+   "port": 443,
+   "latency_ms": 1262,
+   "speed_mbps": 1.0,
+   "country": "HK",
+   "id": "600a85defebc",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇬🇧 GB | 1285ms | 3.4Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "82.202.183.10",
+   "port": 443,
+   "latency_ms": 1285,
+   "speed_mbps": 3.4,
+   "country": "GB",
+   "id": "0292680c2001",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 1398ms | 2.8Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "84.38.184.32",
+   "port": 443,
+   "latency_ms": 1398,
+   "speed_mbps": 2.8,
+   "country": "DE",
+   "id": "91476bb6dd75",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 1457ms | 2.5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "179.254.115.111",
+   "port": 443,
+   "latency_ms": 1457,
+   "speed_mbps": 2.5,
+   "country": "US",
+   "id": "88bf01ee158a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 1491ms | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "162.159.249.219",
+   "port": 443,
+   "latency_ms": 1491,
+   "speed_mbps": null,
+   "country": "US",
+   "id": "a53ec482c1d0",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇴🇲 OM | 1551ms | 2.9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "38.54.116.85",
+   "port": 443,
+   "latency_ms": 1551,
+   "speed_mbps": 2.9,
+   "country": "OM",
+   "id": "4aa228097b71",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇵🇱 PL | 1574ms | 1.3Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "pl.u1.1tut1.click",
+   "port": 443,
+   "latency_ms": 1574,
+   "speed_mbps": 1.3,
+   "country": "PL",
+   "id": "3b7319b2817c",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇩🇪 DE | 1608ms | 3.8Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "212.109.218.189",
+   "port": 443,
+   "latency_ms": 1608,
+   "speed_mbps": 3.8,
+   "country": "DE",
+   "id": "35c801fcc157",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇨🇭 CH | 1740ms | 2.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "50.117.15.225",
+   "port": 443,
+   "latency_ms": 1740,
+   "speed_mbps": 2.7,
+   "country": "CH",
+   "id": "739b80aacd7b",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇸🇬 SG | 1837ms | 0.4Mbps | VLESS-WS",
+   "type": "VLESS-WS",
+   "host": "104.19.0.1",
+   "port": 443,
+   "latency_ms": 1837,
+   "speed_mbps": 0.4,
+   "country": "SG",
+   "id": "ed0f2c90ae27",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇵🇭 PH | 1940ms | 0.5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "149.104.109.145",
+   "port": 443,
+   "latency_ms": 1940,
+   "speed_mbps": 0.5,
+   "country": "PH",
+   "id": "2ccdb77746e0",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🌐 Unknown | 1993ms | 0.4Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "9a7c6ct.msk5.hopnode.icu",
+   "port": 443,
+   "latency_ms": 1993,
+   "speed_mbps": 0.4,
+   "country": null,
+   "id": "b56429f73fdf",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 2214ms | TROJAN-WS",
+   "type": "TROJAN-WS",
+   "host": "104.21.13.111",
+   "port": 443,
+   "latency_ms": 2214,
+   "speed_mbps": null,
+   "country": "US",
+   "id": "7ec3b5f52415",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 2377ms | 1.8Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "195.206.235.200",
+   "port": 443,
+   "latency_ms": 2377,
+   "speed_mbps": 1.8,
+   "country": "NL",
+   "id": "dd33d548a454",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 2589ms | 1.6Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "13.141.37.239",
    "port": 443,
-   "latency_ms": 3396,
-   "speed_mbps": 1.0,
+   "latency_ms": 2589,
+   "speed_mbps": 1.6,
    "country": "NL",
-   "id": "2dc475ae9da8"
+   "id": "2dc475ae9da8",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   },
   {
-   "name": "🇳🇱 NL | 3609ms | 0.4Mbps | VLESS-REALITY",
+   "name": "🇳🇱 NL | 2803ms | 1.2Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "79.182.39.135",
+   "port": 443,
+   "latency_ms": 2803,
+   "speed_mbps": 1.2,
+   "country": "NL",
+   "id": "df2f5d9a9c76",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 2932ms | 1Mbps | VLESS-REALITY",
    "type": "VLESS-REALITY",
    "host": "164.37.224.246",
    "port": 443,
-   "latency_ms": 3609,
-   "speed_mbps": 0.4,
+   "latency_ms": 2932,
+   "speed_mbps": 1.0,
    "country": "NL",
-   "id": "921cd6d7670f"
+   "id": "921cd6d7670f",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 2938ms | 1.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "13.141.36.10",
+   "port": 443,
+   "latency_ms": 2938,
+   "speed_mbps": 1.7,
+   "country": "NL",
+   "id": "136b02b79e7b",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 2964ms | 10Mbps | VMESS-WS",
+   "type": "VMESS-WS",
+   "host": "cf.877771.xyz",
+   "port": 443,
+   "latency_ms": 2964,
+   "speed_mbps": 10.0,
+   "country": "US",
+   "id": "690f43142e40",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 2975ms | 1.8Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "195.206.235.240",
+   "port": 443,
+   "latency_ms": 2975,
+   "speed_mbps": 1.8,
+   "country": "NL",
+   "id": "fb76071e426f",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 2993ms | 4.1Mbps | VMESS-WS",
+   "type": "VMESS-WS",
+   "host": "172.64.229.21",
+   "port": 443,
+   "latency_ms": 2993,
+   "speed_mbps": 4.1,
+   "country": "US",
+   "id": "770c91970f34",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 3050ms | 1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "9.247.54.228",
+   "port": 443,
+   "latency_ms": 3050,
+   "speed_mbps": 1.0,
+   "country": "NL",
+   "id": "957393c8b5ce",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇧🇷 BR | 3184ms | 0.3Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "151.243.137.69",
+   "port": 443,
+   "latency_ms": 3184,
+   "speed_mbps": 0.3,
+   "country": "BR",
+   "id": "ddc23a7bfbb1",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 3393ms | 0.9Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "79.182.70.190",
+   "port": 443,
+   "latency_ms": 3393,
+   "speed_mbps": 0.9,
+   "country": "NL",
+   "id": "720a5815a352",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 3446ms | 1.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "195.206.235.163",
+   "port": 443,
+   "latency_ms": 3446,
+   "speed_mbps": 1.7,
+   "country": "NL",
+   "id": "580c397d5d1d",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 3464ms | 1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "13.141.37.243",
+   "port": 443,
+   "latency_ms": 3464,
+   "speed_mbps": 1.0,
+   "country": "NL",
+   "id": "af93642b4ff7",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 3585ms | 1.1Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "79.182.70.220",
+   "port": 443,
+   "latency_ms": 3585,
+   "speed_mbps": 1.1,
+   "country": "NL",
+   "id": "466d4c1e2a74",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 4019ms | 3.7Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "81.26.186.53",
+   "port": 443,
+   "latency_ms": 4019,
+   "speed_mbps": 3.7,
+   "country": "NL",
+   "id": "0de12da0966a",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 4043ms | 1.5Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "164.37.224.51",
+   "port": 443,
+   "latency_ms": 4043,
+   "speed_mbps": 1.5,
+   "country": "NL",
+   "id": "713410f472f1",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 4188ms | 1.8Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "15b171g.nl7.h1clayd.click",
+   "port": 443,
+   "latency_ms": 4188,
+   "speed_mbps": 1.8,
+   "country": "NL",
+   "id": "4a6dc42018d6",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇳🇱 NL | 4275ms | 1.2Mbps | VLESS-REALITY",
+   "type": "VLESS-REALITY",
+   "host": "5d0319t.nl7.h1clayd.click",
+   "port": 443,
+   "latency_ms": 4275,
+   "speed_mbps": 1.2,
+   "country": "NL",
+   "id": "7e2ed8a170fe",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 4956ms | 10.4Mbps | VMESS-WS",
+   "type": "VMESS-WS",
+   "host": "104.27.0.1",
+   "port": 443,
+   "latency_ms": 4956,
+   "speed_mbps": 10.4,
+   "country": "US",
+   "id": "c235bf9a86d6",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
+  },
+  {
+   "name": "🇺🇸 US | 5204ms | 9.3Mbps | VMESS-WS",
+   "type": "VMESS-WS",
+   "host": "104.21.7.133",
+   "port": 443,
+   "latency_ms": 5204,
+   "speed_mbps": 9.3,
+   "country": "US",
+   "id": "9d72f37fa635",
+   "stability": {
+    "consecutive_passes": 1,
+    "pass_rate_percent": 100,
+    "jitter_ms": 0,
+    "hours_observed": 0,
+    "runs_observed": 1,
+    "first_seen_utc": "2026-12-30 03:22 UTC",
+    "stable": false
+   }
   }
- ]
+ ],
+ "stability": {
+  "rule": "stable = at least 3 passes in a row and at least 80% passes over the last 24 runs; ranked by pass rate, then jitter, then latency",
+  "stable_list": [
+   "🇺🇸 US | 78ms | 100% | 0h | VLESS-WS",
+   "🌐 Unknown | 88ms | 100% | 0h | VLESS-WS",
+   "🌐 Unknown | 92ms | 100% | 0h | VLESS-WS",
+   "🇸🇬 SG | 94ms | 100% | 0h | VLESS-WS",
+   "🇺🇸 US | 106ms | 100% | 0h | VLESS-WS",
+   "🇺🇸 US | 120ms | 100% | 0h | VLESS-WS",
+   "🇩🇪 DE | 121ms | 100% | 0h | VLESS-WS",
+   "🌐 Unknown | 135ms | 100% | 0h | VLESS-WS",
+   "🇺🇸 US | 154ms | 100% | 0h | VLESS-WS",
+   "🇳🇱 NL | 159ms | 100% | 0h | VLESS-WS"
+  ],
+  "counts": {
+   "tracked_servers": 218,
+   "retest_pool": 218,
+   "verified_with_history": 218,
+   "qualified": 0,
+   "filled": 10,
+   "filled_used": true,
+   "stable": 10,
+   "gaming": 10,
+   "streaming": 4,
+   "streaming_with_speed": 4,
+   "rules": {
+    "min_consecutive_passes": 3,
+    "min_pass_rate": 0.8,
+    "window_runs": 24,
+    "fill_to": 10
+   }
+  }
+ }
 }
