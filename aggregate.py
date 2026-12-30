@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
-"""Collect public V2Ray-style share links from sources.txt, keep the servers
-that accept a TCP connection, and write the subscription files into sub/.
+"""Collect public V2Ray-style share links from sources.txt, test them end to end, and
+write the subscription files into sub/.
 
-Standard library only. Run from anywhere: paths are relative to this file.
+Steps:
+1. Download every source and remove duplicate links.
+2. Cheap TCP pre-check on a prioritised sample of servers (TLS, WebSocket, gRPC, Reality on 443 first).
+3. Real test through Xray-core: each server gets two requests to a 204 URL, and the median
+   time is its latency. Servers from the last run (state/good.json) are tested first, and
+   the rest rotate by how long ago they were tested (state/tested.json).
+4. Speed and exit country for the fastest servers.
+5. Write the lists. Only servers that passed step 3 are written.
+
+Standard library only, plus checker.py next to this file. Paths are relative to this file.
 """
 import base64
 import collections
 import concurrent.futures as cf
+import hashlib
 import html
 import ipaddress
 import json
@@ -21,26 +31,41 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+import checker
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SOURCES_FILE = os.path.join(ROOT, "sources.txt")
 SUB_DIR = os.path.join(ROOT, "sub")
+STATE_DIR = os.path.join(ROOT, "state")
+GOOD_FILE = os.path.join(STATE_DIR, "good.json")
+TESTED_FILE = os.path.join(STATE_DIR, "tested.json")
 
 FETCH_TIMEOUT = 15
 FETCH_WORKERS = 32
 MAX_BODY_BYTES = 30 * 1024 * 1024
 TCP_TIMEOUT = 3
 TCP_WORKERS = 200
-TEST_CAP = 3000
-USER_AGENT = "Mozilla/5.0 (compatible; http-corazon-aggregator)"
-
+TCP_CAP = 3000
+XRAY_CAP = 800
+XRAY_WORKERS = 12
+RUN_LIMIT = 13 * 60        # seconds from start: no new server test starts after this
+EXTRAS_LIMIT = 19 * 60     # seconds from start: no new speed or country test starts after this
+SPEED_TOP = 120
+GEO_TOP = 200
+BEST_COUNT = 50
+GAMING_COUNT = 30
+STREAMING_COUNT = 40
+STREAMING_MAX_MS = 400
 LITE_COUNT = 150
 LITE_TYPE_COUNT = 100
-LITE_MAX_BYTES = 60 * 1024
-LITE_MAX_PER_HOST = 2
-LITE_TYPES = ("vless", "vmess", "trojan")
+LIST_MAX_BYTES = 60 * 1024
+LITE_TYPES = ("vless", "vmess", "trojan", "shadowsocks")
+STATE_KEEP_DAYS = 14
+USER_AGENT = "Mozilla/5.0 (compatible; http-corazon-aggregator)"
 COMMON_PORTS = {80, 443, 2052, 2053, 2082, 2083, 2086, 2087, 2095, 2096, 8080, 8443, 8880}
-GOOD_NETWORKS = {"ws", "grpc", "h2", "httpupgrade"}
+GOOD_NETWORKS = {"ws", "grpc", "h2", "httpupgrade", "xhttp"}
 GOOD_SECURITY = {"tls", "reality"}
+FILE_TYPES = {"vless": "vless", "vmess": "vmess", "trojan": "trojan", "shadowsocks": "ss"}
 
 LINK_RE = re.compile(
     r"(?<![A-Za-z0-9])(?:vmess|vless|trojan|ss|hysteria2|hy2)://[^\s\"'<>]+",
@@ -73,9 +98,7 @@ def fetch(url):
 
 
 def b64decode_loose(text):
-    cleaned = re.sub(r"\s+", "", text).replace("-", "+").replace("_", "/")
-    cleaned += "=" * (-len(cleaned) % 4)
-    return base64.b64decode(cleaned).decode("utf-8", errors="ignore")
+    return checker.b64decode_loose(text)
 
 
 def extract_links(body):
@@ -91,16 +114,6 @@ def extract_links(body):
         for match in LINK_RE.findall(html.unescape(text)):
             links.append(match.rstrip(",;)"))
     return links
-
-
-def split_hostport(hostport):
-    hostport = hostport.strip()
-    if hostport.startswith("["):
-        host, _, port = hostport[1:].partition("]")
-        port = port.lstrip(":")
-    else:
-        host, _, port = hostport.rpartition(":")
-    return host, port
 
 
 def is_public_host(host):
@@ -134,10 +147,10 @@ def parse_endpoint(link):
             body = rest.split("#")[0].split("?")[0]
             if "@" not in body:
                 body = b64decode_loose(body)
-            host, port = split_hostport(body.rsplit("@", 1)[1])
+            host, port = checker.split_hostport(body.rsplit("@", 1)[1])
         else:
             netloc = urllib.parse.urlsplit(link).netloc
-            host, port = split_hostport(netloc.rsplit("@", 1)[-1])
+            host, port = checker.split_hostport(netloc.rsplit("@", 1)[-1])
         port = int(str(port).strip())
         host = host.strip().lower()
         if not is_public_host(host) or not (0 < port < 65536):
@@ -174,9 +187,19 @@ def link_traits(link):
         return "", ""
 
 
-def lite_score(link, port, latency_ms):
+def priority_tier(port, network, security):
+    """1 is tried first: TLS, WebSocket, gRPC or Reality on port 443. 3 is everything else."""
+    tls = security in GOOD_SECURITY
+    fast = network in GOOD_NETWORKS or security == "reality"
+    if port == 443 and tls and fast:
+        return 1
+    if port == 443 or tls:
+        return 2
+    return 3
+
+
+def lite_score(port, network, security, latency_ms):
     """Lower is better: measured latency, plus penalties for uncommon ports and plain transports."""
-    network, security = link_traits(link)
     score = latency_ms
     if port != 443:
         score += 50 if port in COMMON_PORTS else 150
@@ -190,37 +213,28 @@ def encoded_size(raw_bytes):
     return math.ceil(raw_bytes / 3) * 4 + 1
 
 
-def pick_lite(candidates, count, max_bytes):
-    """Pick the best links from (score, host, link) tuples.
+def pick_links(ordered, count, caps=(2,), max_bytes=None):
+    """Pick up to count links from (host, link) pairs given in preference order.
 
-    At most one link per host in the first pass, then up to LITE_MAX_PER_HOST per host,
-    so the list spreads across servers. Stops at count links or the encoded byte budget.
+    Each pass allows at most `cap` links per host. Passes run in the order of caps, so
+    (1, 2) spreads the list over hosts first. Output keeps the input order.
     """
-    ordered = sorted(candidates)
-    taken = set()
+    chosen = set()
     per_host = collections.Counter()
     raw_size = 0
-    for host_cap in (1, LITE_MAX_PER_HOST):
-        for index, (_, host, link) in enumerate(ordered):
-            if len(taken) >= count:
+    for cap in caps:
+        for index, (host, link) in enumerate(ordered):
+            if len(chosen) >= count:
                 break
-            if index in taken or per_host[host] >= host_cap:
+            if index in chosen or per_host[host] >= cap:
                 continue
             size = len(link.encode("utf-8")) + 1
-            if encoded_size(raw_size + size) > max_bytes:
+            if max_bytes is not None and encoded_size(raw_size + size) > max_bytes:
                 continue
-            taken.add(index)
+            chosen.add(index)
             per_host[host] += 1
             raw_size += size
-    return [ordered[index][2] for index in sorted(taken)]
-
-
-def write_text(name, text):
-    path = os.path.join(SUB_DIR, name)
-    tmp_path = path + ".tmp"
-    with open(tmp_path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(text)
-    os.replace(tmp_path, path)
+    return [ordered[index][1] for index in sorted(chosen)]
 
 
 def as_subscription(lines):
@@ -230,7 +244,96 @@ def as_subscription(lines):
     return base64.b64encode(payload).decode("ascii") + "\n"
 
 
+def as_plain(lines):
+    return "".join(line + "\n" for line in lines)
+
+
+def write_file(path, text):
+    tmp_path = path + ".tmp"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(tmp_path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+    os.replace(tmp_path, path)
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return default
+
+
+def endpoint_key(endpoint):
+    return f"{endpoint[0]}:{endpoint[1]}"
+
+
+def collect_candidates(unique):
+    """Return {endpoint: [(tier, link), ...]} with each endpoint's links, best tier first."""
+    endpoints = {}
+    for link in unique.values():
+        endpoint = parse_endpoint(link)
+        if endpoint is None:
+            continue
+        network, security = link_traits(link)
+        endpoints.setdefault(endpoint, []).append((priority_tier(endpoint[1], network, security), link))
+    for links in endpoints.values():
+        links.sort(key=lambda item: item[0])
+    return endpoints
+
+
+def run_tcp_precheck(endpoints):
+    """Return {endpoint: latency_ms} for live servers in a prioritised sample."""
+    order = list(endpoints)
+    random.shuffle(order)
+    order.sort(key=lambda endpoint: endpoints[endpoint][0][0])
+    sample = order[:TCP_CAP]
+    with cf.ThreadPoolExecutor(max_workers=TCP_WORKERS) as pool:
+        results = list(pool.map(tcp_latency_ms, sample))
+    live = {endpoint: ms for endpoint, ms in zip(sample, results) if ms is not None}
+    return sample, live
+
+
+def build_test_queue(endpoints, live, good_entries, last_tested):
+    """Pick the servers to test with Xray, in order. Returns a list of (share-parseable) links."""
+    pool = {}
+    for entry in good_entries:
+        link = entry.get("link", "") if isinstance(entry, dict) else ""
+        endpoint = parse_endpoint(link) if link else None
+        if endpoint is not None:
+            pool.setdefault(endpoint, [])
+            pool[endpoint].append((0, link))
+    for endpoint in live:
+        if endpoint in pool:
+            continue
+        pool[endpoint] = list(endpoints[endpoint])
+
+    def sort_key(endpoint):
+        group = min(tier for tier, _ in pool[endpoint])
+        return (group, last_tested.get(endpoint_key(endpoint), 0), random.random())
+
+    queue_links = []
+    for endpoint in sorted(pool, key=sort_key):
+        if len(queue_links) >= XRAY_CAP:
+            break
+        for _, link in sorted(pool[endpoint], key=lambda item: item[0]):
+            try:
+                share = checker.parse_link(link)
+            except checker.LinkError:
+                continue
+            queue_links.append(share)
+            break
+    return queue_links
+
+
 def main():
+    started = time.monotonic()
+    version = checker.xray_version()
+    if not version:
+        log("Xray-core did not run; existing files left unchanged")
+        return 1
+    log(f"Xray-core: {version}")
+
     urls = read_sources()
     log(f"sources listed: {len(urls)}")
 
@@ -254,97 +357,202 @@ def main():
     found = []
     for url in urls:
         found.extend(bodies.get(url, []))
-
     unique = {}
     for link in found:
         unique.setdefault(link.split("#")[0], link)
 
-    endpoints = {}
-    for key, link in unique.items():
-        endpoint = parse_endpoint(link)
-        if endpoint is not None:
-            endpoints.setdefault(endpoint, []).append((key, link))
+    endpoints = collect_candidates(unique)
+    sample, live = run_tcp_precheck(endpoints)
+    log(f"unique links: {len(unique)}, servers: {len(endpoints)}, tcp checked: {len(sample)}, tcp live: {len(live)}")
 
-    endpoint_list = list(endpoints)
-    random.shuffle(endpoint_list)
-    tested = endpoint_list[:TEST_CAP]
-    with cf.ThreadPoolExecutor(max_workers=TCP_WORKERS) as pool:
-        results = list(pool.map(tcp_latency_ms, tested))
-    live_latency = {ep: ms for ep, ms in zip(tested, results) if ms is not None}
-    live_endpoints = set(live_latency)
-
-    live_links = []
-    for key, link in unique.items():
-        endpoint = parse_endpoint(link)
-        if endpoint in live_endpoints:
-            live_links.append(link)
-
-    log(
-        f"links found: {len(found)}, unique: {len(unique)}, "
-        f"servers: {len(endpoints)}, tested: {len(tested)}, "
-        f"live servers: {len(live_endpoints)}, live links: {len(live_links)}"
-    )
-    if not live_links:
-        log("no live servers found; existing files left unchanged")
+    good_entries = load_json(GOOD_FILE, [])
+    last_tested = load_json(TESTED_FILE, {})
+    shares = build_test_queue(endpoints, live, good_entries, last_tested)
+    log(f"servers queued for the Xray test: {len(shares)}")
+    if not shares:
+        log("no servers to test; existing files left unchanged")
         return 1
 
-    by_type = {"vless": [], "vmess": [], "trojan": [], "ss": []}
-    scored = []
-    scored_by_type = {scheme: [] for scheme in LITE_TYPES}
-    for link in live_links:
-        scheme = link.split("://", 1)[0].lower()
-        if scheme in by_type:
-            by_type[scheme].append(link)
-        host, port = parse_endpoint(link)
-        candidate = (lite_score(link, port, live_latency[(host, port)]), host, link)
-        scored.append(candidate)
-        if scheme in scored_by_type:
-            scored_by_type[scheme].append(candidate)
+    results = checker.run_pool(
+        shares,
+        lambda share, port: checker.check_latency(share, port),
+        XRAY_WORKERS,
+        started + RUN_LIMIT,
+    )
+    tested = [(share, result) for share, result in zip(shares, results) if result is not None]
+    ok = [(share, result) for share, result in tested if result.get("status") == "ok"]
+    log(f"server tests run: {len(tested)}, working through the tunnel: {len(ok)}")
+    if not ok:
+        log("no server worked; existing files left unchanged")
+        return 1
 
-    lite_all = pick_lite(scored, LITE_COUNT, LITE_MAX_BYTES)
-    lite_by_type = {
-        scheme: pick_lite(scored_by_type[scheme], LITE_TYPE_COUNT, LITE_MAX_BYTES)
-        for scheme in LITE_TYPES
-    }
+    ok.sort(key=lambda item: (item[1]["latency_ms"], item[0].link))
+    extras_items = [(share, index < SPEED_TOP) for index, (share, _) in enumerate(ok[:GEO_TOP])]
+    extras = checker.run_pool(
+        extras_items,
+        lambda item, port: checker.measure_extras(item[0], port, item[1]),
+        XRAY_WORKERS,
+        started + EXTRAS_LIMIT,
+    )
+    extras_by_link = {}
+    for (share, _), extra in zip(extras_items, extras):
+        if extra:
+            extras_by_link[share.link] = extra
 
-    os.makedirs(SUB_DIR, exist_ok=True)
-    write_text("mixed.txt", as_subscription(live_links))
-    write_text("plain.txt", "".join(link + "\n" for link in live_links))
-    for scheme, lines in by_type.items():
-        write_text(f"{scheme}.txt", as_subscription(lines))
-    write_text("lite.txt", as_subscription(lite_all))
-    write_text("lite-plain.txt", "".join(link + "\n" for link in lite_all))
+    verified = []
+    for share, result in ok:
+        latency = result["latency_ms"]
+        extra = extras_by_link.get(share.link, {})
+        speed = extra.get("speed_mbps")
+        country = extra.get("country")
+        remark = checker.display_name(share, latency, speed, country)
+        verified.append({
+            "share": share,
+            "host": share.host.lower(),
+            "latency": latency,
+            "speed": speed,
+            "country": country,
+            "remark": remark,
+            "out_link": checker.relabel(share.link, remark),
+        })
+    log(
+        f"speed measured: {sum(1 for v in verified if v['speed'] is not None)}, "
+        f"country known: {sum(1 for v in verified if v['country'])}"
+    )
+
+    def lite_pairs_for(items):
+        scored = sorted(
+            (
+                lite_score(v["share"].port, *link_traits(v["out_link"]), v["latency"]),
+                v["host"],
+                v["out_link"],
+            )
+            for v in items
+        )
+        return [(host, link) for _, host, link in scored]
+
+    by_latency = [(v["host"], v["out_link"]) for v in verified]
+    best = pick_links(by_latency, BEST_COUNT, caps=(2,), max_bytes=LIST_MAX_BYTES)
+    gaming = pick_links(by_latency, GAMING_COUNT, caps=(1,), max_bytes=LIST_MAX_BYTES)
+
+    streaming_order = sorted(
+        (v for v in verified if v["speed"] is not None and v["latency"] <= STREAMING_MAX_MS),
+        key=lambda v: (-v["speed"], v["latency"]),
+    )
+    streaming_by_speed = bool(streaming_order)
+    if streaming_by_speed:
+        streaming = pick_links(
+            [(v["host"], v["out_link"]) for v in streaming_order],
+            STREAMING_COUNT,
+            caps=(2,),
+            max_bytes=LIST_MAX_BYTES,
+        )
+    else:
+        # No speed could be measured: fall back to the lowest-latency servers and say so in updated.txt.
+        streaming = pick_links(by_latency, STREAMING_COUNT, caps=(2,), max_bytes=LIST_MAX_BYTES)
+
+    lite_all = pick_links(lite_pairs_for(verified), LITE_COUNT, caps=(1, 2), max_bytes=LIST_MAX_BYTES)
+    lite_by_type = {}
+    for scheme in LITE_TYPES:
+        items = [v for v in verified if v["share"].protocol == scheme]
+        lite_by_type[scheme] = pick_links(
+            lite_pairs_for(items), LITE_TYPE_COUNT, caps=(1, 2), max_bytes=LIST_MAX_BYTES
+        )
+
+    all_links = [v["out_link"] for v in verified]
+    write_file(os.path.join(SUB_DIR, "mixed.txt"), as_subscription(all_links))
+    write_file(os.path.join(SUB_DIR, "plain.txt"), as_plain(all_links))
+    for scheme in LITE_TYPES:
+        lines = [v["out_link"] for v in verified if v["share"].protocol == scheme]
+        write_file(os.path.join(SUB_DIR, f"{FILE_TYPES[scheme]}.txt"), as_subscription(lines))
+
+    for name, lines in (("best", best), ("gaming", gaming), ("streaming", streaming), ("lite", lite_all)):
+        write_file(os.path.join(SUB_DIR, f"{name}.txt"), as_subscription(lines))
+        write_file(os.path.join(SUB_DIR, f"{name}-plain.txt"), as_plain(lines))
     for scheme, lines in lite_by_type.items():
-        write_text(f"lite-{scheme}.txt", as_subscription(lines))
-        write_text(f"lite-{scheme}-plain.txt", "".join(link + "\n" for link in lines))
+        name = f"lite-{FILE_TYPES[scheme]}"
+        write_file(os.path.join(SUB_DIR, f"{name}.txt"), as_subscription(lines))
+        write_file(os.path.join(SUB_DIR, f"{name}-plain.txt"), as_plain(lines))
 
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now = datetime.now(timezone.utc)
+    meta = {
+        "generated_utc": now.strftime("%Y-%m-%d %H:%M UTC"),
+        "measured_from": "GitHub Actions runner (United States). Not your own connection.",
+        "servers": [
+            {
+                "name": v["remark"],
+                "type": v["share"].label,
+                "host": v["host"],
+                "port": v["share"].port,
+                "latency_ms": v["latency"],
+                "speed_mbps": v["speed"],
+                "country": v["country"],
+                "id": hashlib.sha1(v["share"].link.encode("utf-8")).hexdigest()[:12],
+            }
+            for v in sorted(verified, key=lambda v: (v["latency"], v["host"]))
+        ],
+    }
+    write_file(os.path.join(SUB_DIR, "meta.json"), json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
+
+    elapsed = round(time.monotonic() - started)
+    status = {
+        "updated_utc": now.strftime("%Y-%m-%d %H:%M UTC"),
+        "sources_listed": len(urls),
+        "sources_read": fetched,
+        "sources_failed": failed,
+        "unique_servers_found": len(endpoints),
+        "tcp_checked": len(sample),
+        "tcp_live": len(live),
+        "xray_tested": len(tested),
+        "working_verified": len(verified),
+        "xray_version": version,
+        "seconds": elapsed,
+        "lists": {
+            "best": len(best),
+            "gaming": len(gaming),
+            "streaming": len(streaming),
+            "lite": len(lite_all),
+            "mixed": len(all_links),
+        },
+        "streaming_sorted_by_speed": streaming_by_speed,
+    }
+    write_file(os.path.join(SUB_DIR, "status.json"), json.dumps(status, indent=1) + "\n")
+
     stats = [
-        f"Updated: {now}",
+        f"Updated: {now.strftime('%Y-%m-%d %H:%M UTC')}",
         f"Sources listed: {len(urls)}",
         f"Sources that could be read: {fetched}",
         f"Sources that failed: {failed}",
-        f"Links found: {len(found)}",
-        f"Unique links: {len(unique)}",
-        f"Unique servers: {len(endpoints)}",
-        f"Servers tested (cap {TEST_CAP}): {len(tested)}",
-        f"Live servers: {len(live_endpoints)}",
-        f"Live links in mixed.txt and plain.txt: {len(live_links)}",
-        "Live links by type:",
+        f"Unique servers found: {len(endpoints)}",
+        f"Checked by TCP connect: {len(sample)}, live: {len(live)}",
+        f"Tested through Xray-core (2 requests each): {len(tested)}",
+        f"Working through the tunnel (verified): {len(verified)}",
+        f"Speed measured for {sum(1 for v in verified if v['speed'] is not None)} of them",
+        f"Exit country known for {sum(1 for v in verified if v['country'])} of them",
+        "Files (all contain only verified servers):",
+        f"  best.txt (lowest latency): {len(best)} links",
+        f"  gaming.txt (lowest latency, one per host): {len(gaming)} links",
+        "  streaming.txt (best speed, latency up to " + str(STREAMING_MAX_MS) + " ms): "
+        + f"{len(streaming)} links"
+        + ("" if streaming_by_speed else " (speed not measured this run, sorted by latency)"),
+        f"  lite.txt: {len(lite_all)} links",
+        "  mixed.txt and plain.txt: all verified links: " + str(len(all_links)),
+        "Note: latency and speed are measured from GitHub's US servers, not from your location.",
     ]
-    stats += [f"  {scheme}: {len(lines)}" for scheme, lines in by_type.items()]
-    stats.append(
-        f"  hysteria2 and hy2 (in mixed/plain only): "
-        f"{len(live_links) - sum(len(v) for v in by_type.values())}"
-    )
-    stats.append(
-        f"Small files (lite.txt, lite-vless.txt, lite-vmess.txt, lite-trojan.txt, "
-        f"each at most {LITE_MAX_BYTES // 1024} KB encoded):"
-    )
-    stats.append(f"  lite.txt: {len(lite_all)} links")
-    stats += [f"  lite-{scheme}.txt: {len(lines)} links" for scheme, lines in lite_by_type.items()]
-    write_text("updated.txt", "\n".join(stats) + "\n")
+    write_file(os.path.join(SUB_DIR, "updated.txt"), "\n".join(stats) + "\n")
     log("\n".join(stats))
+
+    # Save state only after a run that produced results, so a bad run keeps the last good list.
+    cutoff = time.time() - STATE_KEEP_DAYS * 86400
+    for share, _ in tested:
+        last_tested[endpoint_key((share.host.lower(), share.port))] = int(time.time())
+    last_tested = {key: stamp for key, stamp in last_tested.items() if stamp >= cutoff}
+    write_file(TESTED_FILE, json.dumps(last_tested, separators=(",", ":")) + "\n")
+    good = [
+        {"link": v["share"].link, "latency_ms": v["latency"], "speed_mbps": v["speed"]}
+        for v in verified
+    ]
+    write_file(GOOD_FILE, json.dumps(good, separators=(",", ":")) + "\n")
     return 0
 
 

@@ -2,7 +2,7 @@ name: update
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +25,21 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install pinned Xray-core
+        env:
+          XRAY_VERSION: v26.12.22
+          XRAY_SHA256: 70d9c5eaee8950b117c1a00ee118ae1e65d3bfd4217c7447a4b37b0cb9d7d34e
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/xray"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xray/Xray-linux-64.zip" \
+            "https://github.com/XTLS/Xray-core/releases/download/${XRAY_VERSION}/Xray-linux-64.zip"
+          echo "${XRAY_SHA256}  $RUNNER_TEMP/xray/Xray-linux-64.zip" | sha256sum -c -
+          unzip -o -q "$RUNNER_TEMP/xray/Xray-linux-64.zip" xray -d "$RUNNER_TEMP/xray"
+          chmod +x "$RUNNER_TEMP/xray/xray"
+          echo "XRAY_BIN=$RUNNER_TEMP/xray/xray" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/xray/xray" version
+
       - name: Build subscription files
         run: python3 aggregate.py
 
@@ -32,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sub/
+          git add sub/ state/
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

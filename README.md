@@ -1,60 +1,89 @@
 # http-corazon
 
-A small script that collects free public V2Ray / Xray / sing-box subscription links,
-keeps only the servers that accept a connection, and publishes them in `sub/`.
-It runs every 6 hours on GitHub Actions and commits the updated files back here.
+A script that collects free public V2Ray / Xray subscription links, tests each server through
+Xray-core with a real request, and publishes only the servers that answered in `sub/`.
+It runs every 3 hours on GitHub Actions and commits the updated files back here.
 
 ## Subscription links
 
-Paste this raw URL into the Subscriptions section of your app:
+Paste one of these raw URLs into the Subscriptions section of your app.
+
+Best for everyday use (lowest measured latency, about 50 servers):
 
 ```
-https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/mixed.txt
+https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/best.txt
 ```
 
-If the app says it failed to download the list, the full file may be too big for it. Try the
-small files below first. They hold the fastest live links, about 150 at most and under 60 KB each:
+For games (lowest latency, one server per host, about 30 servers):
+
+```
+https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/gaming.txt
+```
+
+For video and streaming (best measured speed with acceptable latency, about 40 servers):
+
+```
+https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/streaming.txt
+```
+
+If the app says it failed to download a list, try the small file below, which is about 150 servers and under 60 KB:
 
 ```
 https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/lite.txt
-https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/lite-vless.txt
-https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/lite-vmess.txt
-https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/lite-trojan.txt
 ```
 
 Other files in `sub/`:
 
-- `sub/lite.txt`: about 150 of the fastest live links, mixed protocols, one base64 subscription.
-- `sub/lite-vless.txt`, `sub/lite-vmess.txt`, `sub/lite-trojan.txt`: about 100 fastest live links each, one base64 subscription per protocol.
-- `sub/lite-plain.txt`, `sub/lite-vless-plain.txt`, `sub/lite-vmess-plain.txt`, `sub/lite-trojan-plain.txt`: the same small lists, unencoded, one link per line.
-- `sub/plain.txt`: the live links, one per line, for pasting in bulk.
-- `sub/mixed.txt`: all live links in one base64 subscription (the URL above).
-- `sub/vless.txt`, `sub/vmess.txt`, `sub/trojan.txt`, `sub/ss.txt`: one base64 subscription per protocol.
-- `sub/updated.txt`: the time of the last update and the counts.
+- `best.txt`, `gaming.txt`, `streaming.txt`, `lite.txt`: base64 subscriptions. Each has a `-plain` copy with one link per line (for example `best-plain.txt`).
+- `lite-vless.txt`, `lite-vmess.txt`, `lite-trojan.txt`, `lite-ss.txt`: verified servers per protocol, each with a `-plain` copy.
+- `mixed.txt` and `plain.txt`: all verified servers, in one base64 subscription and as one link per line.
+- `vless.txt`, `vmess.txt`, `trojan.txt`, `ss.txt`: all verified servers per protocol, base64.
+- `meta.json`: one entry per verified server with its name, type, host, port, latency in ms, speed in Mbps (when measured), exit country (when known) and a short id.
+- `status.json`: counts and the time of the last update.
+- `updated.txt`: the same counts in plain text.
+
+Every link in every file passed a test through Xray-core during the last update. A server is
+listed only if it answered two requests through its own tunnel.
+
+## Limits you should know about
+
+- Latency and speed are measured from GitHub's servers in the United States, not from your
+  location. The number you see in your app's ping test is the one that matters for you. Pick the
+  server with the lowest ping in the app, and do not rely only on the number in the name.
+- Free servers are unreliable. Some work for a few hours and then stop. Lists change every 3 hours.
+- Games are the weakest case. Free servers usually do not support the UDP traffic many games use,
+  so the gaming list is the best effort, not a guarantee.
+- The operators of free servers can see the traffic that passes through them.
+  Do not use them for banking, logins to important accounts, or sending private information.
 
 ## How the list is built
 
 - `sources.txt` lists the public subscription URLs the links are collected from.
-- `aggregate.py` (standard library only) downloads every source, decodes base64 lists,
-  removes duplicates, and tests up to 3000 servers with a TCP connection (3 second timeout).
-- The small `lite` files keep the live links with the lowest connect time first. Links on
-  port 443 or other common ports, and TLS, WebSocket or gRPC links, are preferred. No more than
-  two links per server host, and each small file stays under 60 KB.
-- `.github/workflows/update.yml` runs the script every 6 hours and on manual start.
+- `aggregate.py` downloads every source, decodes base64 lists and removes duplicates. A quick
+  TCP connect check runs first, with the most promising servers (TLS or WebSocket on port 443) tried first.
+- `checker.py` starts each candidate in Xray-core on a local port and fetches
+  `https://www.gstatic.com/generate_204` through it twice. The median time is the latency. Servers
+  that do not return the expected answer are dropped. The fastest servers also get a speed test
+  (about 1 MB) and an exit-country check.
+- `state/good.json` keeps the servers that worked last time. They are tested first in the next run.
+  `state/tested.json` records when each server was last tested, so the rest of the candidates rotate.
+- The run stops testing after about 13 minutes and finishes within about 20 minutes, so it stays inside the workflow time limit.
+- `.github/workflows/update.yml` runs every 3 hours and on manual start. It installs a pinned
+  Xray-core release and checks its SHA-256 before use.
 
-Liveness is checked only from GitHub's servers. A server that passes may still not work
-from your location, and a server that fails may work for you.
+If no server passes in a run, the files from the previous run are kept.
 
 ## Warning
 
 These are unknown public servers. Their operators can see the traffic that passes through
-them. Do not use them for sensitive activity such as banking, logins to important accounts,
-or sending private information.
+them. Do not use them for sensitive activity.
 
 ## Running it yourself
 
+Install Xray-core, then point the script at it:
+
 ```
-python3 aggregate.py
+XRAY_BIN=/path/to/xray python3 aggregate.py
 ```
 
-This writes the files into `sub/`. It needs internet access to the sources and to the servers.
+This writes the files into `sub/` and updates `state/`. It needs internet access to the sources and to the servers.
