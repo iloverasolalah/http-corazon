@@ -8,19 +8,19 @@ It runs every 3 hours on GitHub Actions and commits the updated files back here.
 
 Paste one of these raw URLs into the Subscriptions section of your app.
 
-Best for everyday use (lowest measured latency, about 50 servers):
+Best for everyday use (lowest measured latency, up to 50 servers):
 
 ```
 https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/best.txt
 ```
 
-For games (lowest latency, one server per host, about 30 servers):
+For games (lowest latency, one server per host, up to 30 servers):
 
 ```
 https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/gaming.txt
 ```
 
-For video and streaming (best measured speed with acceptable latency, about 40 servers):
+For video and streaming (best measured speed with acceptable latency, up to 40 servers; the list is shorter when fewer servers pass):
 
 ```
 https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/streaming.txt
