@@ -1,17 +1,17 @@
-Updated: 2026-12-30 02:46 UTC
+Updated: 2026-12-30 02:55 UTC
 Sources listed: 686
 Sources that could be read: 683
 Sources that failed: 3
-Unique servers found: 132019
-Checked by TCP connect: 3000, live: 1932
-Tested through Xray-core (2 requests each): 800
-Working through the tunnel (verified): 37
-Speed measured for 28 of them
-Exit country known for 35 of them
+Unique servers found: 132033
+Checked by TCP connect: 7000, live: 4421
+Tested through Xray-core (2 requests each): 4000
+Working through the tunnel (verified): 187
+Speed measured for 146 of them
+Exit country known for 169 of them
 Files (all contain only verified servers):
-  best.txt (lowest latency): 37 links
+  best.txt (lowest latency): 50 links
   gaming.txt (lowest latency, one per host): 30 links
-  streaming.txt (best speed, latency up to 400 ms): 3 links
-  lite.txt: 37 links
-  mixed.txt and plain.txt: all verified links: 37
+  streaming.txt (best speed, latency up to 400 ms): 16 links
+  lite.txt: 150 links
+  mixed.txt and plain.txt: all verified links: 187
 Note: latency and speed are measured from GitHub's US servers, not from your location.

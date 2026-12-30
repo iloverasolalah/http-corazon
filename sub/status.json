@@ -1,21 +1,24 @@
 {
- "updated_utc": "2026-12-30 02:46 UTC",
+ "updated_utc": "2026-12-30 02:55 UTC",
  "sources_listed": 686,
  "sources_read": 683,
  "sources_failed": 3,
- "unique_servers_found": 132019,
- "tcp_checked": 3000,
- "tcp_live": 1932,
- "xray_tested": 800,
- "working_verified": 37,
+ "unique_servers_found": 132033,
+ "tcp_checked": 7000,
+ "tcp_live": 4421,
+ "xray_tested": 4000,
+ "working_verified": 187,
  "xray_version": "Xray 26.12.22 (Xray, Penetrates Everything.) cb0b20e (go1.27.5 linux/amd64)",
- "seconds": 230,
+ "seconds": 329,
  "lists": {
-  "best": 37,
+  "best": 50,
   "gaming": 30,
-  "streaming": 3,
-  "lite": 37,
-  "mixed": 37
+  "streaming": 16,
+  "lite": 150,
+  "mixed": 187
  },
- "streaming_sorted_by_speed": true
+ "streaming_sorted_by_speed": true,
+ "streaming_latency_limit_ms": 400,
+ "streaming_latency_relaxed": false,
+ "profile_title": "HTTP CORAZON"
 }
