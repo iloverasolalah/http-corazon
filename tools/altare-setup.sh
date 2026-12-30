@@ -10,6 +10,9 @@
 #   curl -fsSL https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/tools/altare-setup.sh | bash
 #   curl -fsSL https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/tools/altare-setup.sh | MODE=reality SNI=www.microsoft.com bash
 #
+# The platform SSH service (altare-sshd, or sshd) may hold the proxy port. Then the script
+# stops only that listener, so the SSH session disconnects. The link is printed and saved first.
+#
 # Settings (environment variables, all optional):
 #   MODE         tls (default) or reality
 #   SNI          site name the connection pretends to be. Default depends on MODE:
@@ -18,6 +21,9 @@
 #   PORT         TCP port to listen on, default 32242
 #   HOST         server address written into the link, default us-dal02.altare.global
 #   XRAY_DIR     install folder, default /opt/xray
+#   SWITCH_DELAY seconds to wait before SSH on the port is stopped, default 30 (time to copy the link)
+#   LINK_HOME    extra copy of the link for the web console Filesystem tab,
+#                default /home/container/xray-link.txt
 #   DRY_RUN=1    test mode: builds and checks everything, but stops and starts nothing
 
 set -euo pipefail
@@ -33,14 +39,17 @@ HOSTHDR="${HOSTHDR:-$SNI}"
 PORT="${PORT:-32242}"
 HOST="${HOST:-us-dal02.altare.global}"
 XRAY_DIR="${XRAY_DIR:-/opt/xray}"
+SWITCH_DELAY="${SWITCH_DELAY:-30}"
+LINK_HOME="${LINK_HOME:-/home/container/xray-link.txt}"
 DRY_RUN="${DRY_RUN:-0}"
 
 XRAY_BIN="$XRAY_DIR/xray"
 CONF="$XRAY_DIR/config.json"
 STATE="$XRAY_DIR/state.env"
 LINK_FILE="$XRAY_DIR/link.txt"
-LOG="$XRAY_DIR/xray.log"
 RESTART="$XRAY_DIR/restart.sh"
+SWITCH="$XRAY_DIR/switch-port.sh"
+START_LOG="$XRAY_DIR/start.log"
 CERT_FILE="$XRAY_DIR/cert.pem"
 KEY_FILE="$XRAY_DIR/key.pem"
 RELEASE_BASE="https://github.com/XTLS/Xray-core/releases/latest/download"
@@ -76,39 +85,6 @@ key_field() {
   awk -v re="$1" '$0 ~ re {sub(/^[^:]*:[ \t]*/, ""); gsub(/[ \t\r]/, ""); print; exit}' <<<"$2"
 }
 
-# Sends SIGTERM to every process whose program name is exactly $1 (no pkill needed).
-kill_named() {
-  local d pid name
-  for d in /proc/[0-9]*; do
-    pid="${d#/proc/}"
-    name="$(cat "$d/comm" 2>/dev/null || true)"
-    if [ "$name" = "$1" ]; then kill "$pid" 2>/dev/null || true; fi
-  done
-}
-
-# Stops any Xray process started from this install folder.
-kill_old_xray() {
-  local d pid cmd
-  for d in /proc/[0-9]*; do
-    pid="${d#/proc/}"
-    cmd="$(2>/dev/null tr '\0' ' ' <"$d/cmdline" || true)"
-    case "$cmd" in
-      "$XRAY_BIN run "*)
-        kill "$pid" 2>/dev/null || true
-        say "Stopped an old proxy process ($pid)."
-        ;;
-    esac
-  done
-}
-
-# True when something is listening (TCP LISTEN state) on $PORT, IPv4 or IPv6.
-port_listening() {
-  local hex
-  hex="$(printf '%04X' "$PORT")"
-  awk -v h="$hex" '$4 == "0A" && toupper($2) ~ (":" h "$") {found = 1} END {exit !found}' \
-    /proc/net/tcp /proc/net/tcp6 2>/dev/null
-}
-
 validate_settings() {
   case "$MODE" in
     tls|reality) ;;
@@ -119,6 +95,9 @@ validate_settings() {
   [[ "$HOST" =~ ^[A-Za-z0-9.-]+$ ]] || fail "HOST looks wrong. Use a plain server name."
   if ! [[ "$PORT" =~ ^[0-9]+$ ]] || [ "$PORT" -lt 1 ] || [ "$PORT" -gt 65535 ]; then
     fail "PORT must be a number from 1 to 65535."
+  fi
+  if ! [[ "$SWITCH_DELAY" =~ ^[0-9]+$ ]]; then
+    fail "SWITCH_DELAY must be a number of seconds."
   fi
 }
 
@@ -150,9 +129,9 @@ download_xray() {
   say "CPU type $(uname -m). Downloading the latest Xray-core release from GitHub..."
 
   TMP_DIR="$(mktemp -d)"
-  curl -fsSL --retry 3 -o "$TMP_DIR/xray.zip" "$RELEASE_BASE/$ZIP_NAME" \
+  curl -fsSL --connect-timeout 20 --retry 3 -o "$TMP_DIR/xray.zip" "$RELEASE_BASE/$ZIP_NAME" \
     || fail "Could not download Xray-core from GitHub. Wait a minute and run the line again."
-  curl -fsSL --retry 3 -o "$TMP_DIR/xray.zip.dgst" "$RELEASE_BASE/$ZIP_NAME.dgst" \
+  curl -fsSL --connect-timeout 20 --retry 3 -o "$TMP_DIR/xray.zip.dgst" "$RELEASE_BASE/$ZIP_NAME.dgst" \
     || fail "Could not download the Xray-core checksum from GitHub. Run the line again."
 
   local expected actual
@@ -347,62 +326,228 @@ EOF
   fi
 }
 
-stop_old_services() {
-  if [ "$DRY_RUN" = 1 ]; then
-    say "Test mode: nothing is stopped."
-    return 0
+# The helper that frees the port and starts the proxy. It is written as a file, because it has to
+# keep running after the SSH session that started it is gone. It only stops the port's holder when
+# that holder is sshd or altare-sshd (same user), or an old proxy from this folder. Never anything else.
+write_switch_script() {
+  cat >"$SWITCH.tmp" <<'SWITCH_EOF'
+#!/usr/bin/env bash
+# Starts the private proxy. First frees the proxy port when the platform SSH service holds it.
+# Started detached (setsid), so it keeps going when the SSH session drops.
+# Result: start.log, the line that starts with RESULT:
+# Check only: bash /opt/xray/switch-port.sh --check   (prints free, mine, ssh or other)
+set -u
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+XRAY_BIN="$DIR/xray"
+CONF="$DIR/config.json"
+LOG="$DIR/xray.log"
+START_LOG="$DIR/start.log"
+DELAY="${SWITCH_DELAY:-30}"
+case "$DELAY" in *[!0-9]*|"") DELAY=30 ;; esac
+
+read_setting() {
+  awk -v k="$1" 'index($0, k "=") == 1 {print substr($0, length(k) + 2); exit}' "$DIR/state.env" 2>/dev/null
+}
+PORT="$(read_setting PORT)"
+PORT="${PORT:-32242}"
+case "$PORT" in *[!0-9]*|"") PORT=32242 ;; esac
+# The real user id of this process (the sandbox shows root, but the kernel does not).
+MY_UID="$(awk '/^Uid:/ {print $2; exit}' /proc/self/status 2>/dev/null || true)"
+
+log() { printf '%s %s\n' "$(date '+%H:%M:%S')" "$*" >>"$START_LOG"; }
+result() { printf 'RESULT: %s\n' "$*" >>"$START_LOG"; }
+
+# True when something listens (TCP LISTEN state) on the port, IPv4 or IPv6.
+port_listening() {
+  local hex
+  hex="$(printf '%04X' "$PORT")"
+  awk -v h="$hex" '$4 == "0A" && toupper($2) ~ (":" h "$") {found = 1} END {exit !found}' \
+    /proc/net/tcp /proc/net/tcp6 2>/dev/null
+}
+
+# Prints the process IDs listening on the port: from ss first, else from a scan of /proc.
+holder_pids() {
+  local pids inodes d pid fd link inode
+  pids="$(ss -ltnp 2>/dev/null | awk -v p=":$PORT" '$4 ~ (p "$")' | grep -o 'pid=[0-9]*' | cut -d= -f2 || true)"
+  if [ -z "$pids" ]; then
+    inodes="$(awk -v h="$(printf '%04X' "$PORT")" '$4 == "0A" && toupper($2) ~ (":" h "$") {print $10}' \
+      /proc/net/tcp /proc/net/tcp6 2>/dev/null || true)"
+    if [ -n "$inodes" ]; then
+      for d in /proc/[0-9]*; do
+        pid="${d#/proc/}"
+        for fd in "$d"/fd/*; do
+          link="$(readlink "$fd" 2>/dev/null || true)"
+          case "$link" in
+            socket:*)
+              inode="${link#socket:[}"
+              inode="${inode%]}"
+              if printf '%s\n' "$inodes" | grep -qxF "$inode"; then pids="$pids$pid"$'\n'; fi
+              ;;
+          esac
+        done
+      done
+    fi
   fi
-  local u
+  printf '%s\n' "$pids" | awk 'NF' | sort -un
+}
+
+# True only for the platform SSH listener: program name sshd or altare-sshd, same user as this
+# script, and not PID 1 or this script. The container's own parents (entrypoint, tini, proot)
+# never have those names, and their command lines are refused as well.
+is_stoppable() {
+  local pid="$1" name uid cmd
+  case "$pid" in ''|*[!0-9]*) return 1 ;; esac
+  if [ "$pid" -le 1 ] || [ "$pid" = "$$" ]; then return 1; fi
+  name="$(cat "/proc/$pid/comm" 2>/dev/null || true)"
+  # A per-session child of altare-sshd can show as ".altare-sshd"; the leading dot is ignored.
+  case "${name#.}" in
+    altare-sshd|sshd) ;;
+    *) return 1 ;;
+  esac
+  cmd="$(cat "/proc/$pid/cmdline" 2>/dev/null | tr '\0' ' ' || true)"
+  case "$cmd" in
+    *entrypoint*|*tini*|*proot*) return 1 ;;
+  esac
+  uid="$(awk '/^Uid:/ {print $2; exit}' "/proc/$pid/status" 2>/dev/null || true)"
+  [ -n "$MY_UID" ] && [ "$uid" = "$MY_UID" ]
+}
+
+# True when $1 is the Xray proxy started from this folder.
+is_our_xray() {
+  local cmd
+  cmd="$(cat "/proc/$1/cmdline" 2>/dev/null | tr '\0' ' ' || true)"
+  case "$cmd" in
+    "$XRAY_BIN run "*) return 0 ;;
+  esac
+  return 1
+}
+
+# Prints one word: free (nothing listens), mine (only our old proxy), ssh (only the platform
+# SSH listener, which may be stopped) or other (anything else: nothing is touched).
+holder_kind() {
+  local pids pid kind="mine"
+  if ! port_listening; then echo free; return 0; fi
+  pids="$(holder_pids)"
+  if [ -z "$pids" ]; then echo other; return 0; fi
+  while read -r pid; do
+    [ -n "$pid" ] || continue
+    if is_our_xray "$pid"; then continue; fi
+    if is_stoppable "$pid"; then kind="ssh"; continue; fi
+    echo other
+    return 0
+  done <<<"$pids"
+  echo "$kind"
+}
+
+kill_old_xray() {
+  local d pid
+  for d in /proc/[0-9]*; do
+    pid="${d#/proc/}"
+    if is_our_xray "$pid"; then
+      kill -TERM "$pid" 2>/dev/null || true
+      log "Stopped an old proxy process ($pid)."
+    fi
+  done
+}
+
+# Asks the SSH listener on the port to stop (TERM), waits 5 seconds, then forces it (KILL).
+stop_ssh_holders() {
+  local pids pid i u
+  pids="$(holder_pids)"
   if command -v systemctl >/dev/null 2>&1; then
     for u in ssh.socket ssh.service sshd.service; do
       systemctl stop "$u" </dev/null >/dev/null 2>&1 || true
     done
   fi
-  kill_named sshd
-  kill_old_xray
-  for _ in $(seq 1 15); do
-    if ! port_listening; then
-      say "Port $PORT is free."
-      return 0
+  while read -r pid; do
+    [ -n "$pid" ] || continue
+    if is_stoppable "$pid"; then
+      log "Stopping the SSH process $pid that holds port $PORT."
+      kill -TERM "$pid" 2>/dev/null || true
     fi
+  done <<<"$pids"
+  for i in 1 2 3 4 5; do
+    port_listening || return 0
     sleep 1
   done
-  fail "Port $PORT is still in use by another program. Nothing new was started."
+  while read -r pid; do
+    [ -n "$pid" ] || continue
+    if [ -d "/proc/$pid" ] && is_stoppable "$pid"; then
+      log "Process $pid did not stop. Forcing it."
+      kill -KILL "$pid" 2>/dev/null || true
+    fi
+  done <<<"$pids"
 }
 
-start_xray() {
-  if [ "$DRY_RUN" = 1 ]; then
-    say "Test mode: xray is not started."
-    return 0
+run_switch() {
+  local kind i
+  : >"$START_LOG"
+  log "Starting the proxy on port $PORT."
+  kind="$(holder_kind)"
+  if [ "$kind" = other ]; then
+    result "FAILED. Port $PORT is used by another program. Nothing was stopped."
+    return 1
   fi
-  if command -v setsid >/dev/null 2>&1; then
-    setsid nohup "$XRAY_BIN" run -c "$CONF" >>"$LOG" 2>&1 </dev/null &
-  else
-    nohup "$XRAY_BIN" run -c "$CONF" >>"$LOG" 2>&1 </dev/null &
+  if [ "$kind" = ssh ]; then
+    log "The platform SSH service holds port $PORT. Waiting $DELAY seconds so the link can be copied."
+    sleep "$DELAY"
+    kind="$(holder_kind)"
+    if [ "$kind" = other ]; then
+      result "FAILED. Port $PORT is used by another program. Nothing was stopped."
+      return 1
+    fi
+    if [ "$kind" = ssh ]; then stop_ssh_holders; fi
   fi
-  for _ in $(seq 1 20); do
+  kill_old_xray
+  for i in $(seq 1 10); do
+    port_listening || break
+    sleep 1
+  done
+  if port_listening; then
+    result "FAILED. Port $PORT is still in use after stopping SSH. The platform may have started SSH again. Nothing new was started."
+    return 1
+  fi
+  log "Port $PORT is free. Starting Xray."
+  setsid nohup "$XRAY_BIN" run -c "$CONF" >>"$LOG" 2>&1 </dev/null &
+  for i in $(seq 1 20); do
     if port_listening; then
-      say "The proxy is listening on port $PORT."
+      result "OK. The proxy is running on port $PORT."
       return 0
     fi
     sleep 1
   done
-  printf 'The proxy did not start. Last lines of its log:\n' >&2
-  tail -n 20 "$LOG" >&2 || true
-  fail "Nothing is listening on port $PORT. Send a screenshot of this screen."
+  result "FAILED. The proxy did not start. Its log is in $LOG."
+  return 1
+}
+
+# Only runs when this file is executed, not when it is sourced for tests.
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+  if [ "${1:-}" = "--check" ]; then
+    holder_kind
+    exit 0
+  fi
+  run_switch
+  exit $?
+fi
+SWITCH_EOF
+  mv -f "$SWITCH.tmp" "$SWITCH"
+  chmod 755 "$SWITCH"
 }
 
 write_restart_script() {
   cat >"$RESTART.tmp" <<'RESTART_EOF'
 #!/usr/bin/env bash
-# Starts the private proxy again after a server reboot. Run: bash /opt/xray/restart.sh
+# Starts the private proxy again, for example after a server restart. Run: bash /opt/xray/restart.sh
+# If the platform SSH service holds the proxy port, it is stopped after about 30 seconds,
+# so this SSH session disconnects. That is normal.
 set -u
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-XRAY_BIN="$DIR/xray"
 CONF="$DIR/config.json"
-LOG="$DIR/xray.log"
 LINK_FILE="$DIR/link.txt"
+LINK_HOME="${LINK_HOME:-/home/container/xray-link.txt}"
+START_LOG="$DIR/start.log"
 
 # Reads NAME=value from state.env (empty when missing).
 read_setting() {
@@ -414,36 +559,11 @@ PORT="${PORT:-32242}"
 MODE="$(read_setting MODE)"
 MODE="${MODE:-reality}"
 
-kill_named() {
-  local d pid name
-  for d in /proc/[0-9]*; do
-    pid="${d#/proc/}"
-    name="$(cat "$d/comm" 2>/dev/null || true)"
-    if [ "$name" = "$1" ]; then kill "$pid" 2>/dev/null || true; fi
-  done
-}
-
-kill_old_xray() {
-  local d pid cmd
-  for d in /proc/[0-9]*; do
-    pid="${d#/proc/}"
-    cmd="$(2>/dev/null tr '\0' ' ' <"$d/cmdline" || true)"
-    case "$cmd" in "$XRAY_BIN run "*) kill "$pid" 2>/dev/null || true ;; esac
-  done
-}
-
-port_listening() {
-  local hex
-  hex="$(printf '%04X' "$PORT")"
-  awk -v h="$hex" '$4 == "0A" && toupper($2) ~ (":" h "$") {found = 1} END {exit !found}' \
-    /proc/net/tcp /proc/net/tcp6 2>/dev/null
-}
-
 if [ "$(id -u)" -ne 0 ]; then
   echo "Run this as root: bash $DIR/restart.sh"
   exit 1
 fi
-if [ ! -x "$XRAY_BIN" ] || [ ! -f "$CONF" ]; then
+if [ ! -x "$DIR/xray" ] || [ ! -f "$CONF" ] || [ ! -x "$DIR/switch-port.sh" ]; then
   echo "The proxy is not set up yet. Run the setup line first."
   exit 1
 fi
@@ -460,44 +580,35 @@ else
     exit 1
   fi
 fi
-
-echo "Starting the proxy in $MODE mode. Stopping SSH on port $PORT and any old proxy first..."
-if command -v systemctl >/dev/null 2>&1; then
-  for u in ssh.socket ssh.service sshd.service; do
-    systemctl stop "$u" </dev/null >/dev/null 2>&1 || true
-  done
-fi
-kill_named sshd
-kill_old_xray
-
-for _ in $(seq 1 15); do
-  port_listening || break
-  sleep 1
-done
-if port_listening; then
-  echo "Port $PORT is still in use by another program. Nothing new was started."
+if [ ! -s "$LINK_FILE" ]; then
+  echo "The link file is missing. Run the setup line again."
   exit 1
 fi
 
-setsid nohup "$XRAY_BIN" run -c "$CONF" >>"$LOG" 2>&1 </dev/null &
-for _ in $(seq 1 20); do
-  if port_listening; then
-    echo "The proxy is running again on port $PORT."
-    echo "Your link is in: $LINK_FILE"
-    exit 0
-  fi
-  sleep 1
-done
-echo "The proxy did not start. Last lines of its log:"
-tail -n 20 "$LOG" || true
-exit 1
+# Prints the link first, because SSH may disconnect soon after.
+echo "Your link (copy it now):"
+echo
+cat "$LINK_FILE"
+echo
+link_dir="$(dirname "$LINK_HOME")"
+if [ -d "$link_dir" ] && [ -w "$link_dir" ] && cp -f "$LINK_FILE" "$LINK_HOME" 2>/dev/null; then
+  chmod 600 "$LINK_HOME" 2>/dev/null || true
+  echo "Also saved to $LINK_HOME (web console, Filesystem tab)."
+  echo
+fi
+echo "Starting the proxy in $MODE mode on port $PORT."
+echo "If SSH holds that port, it is stopped in about 30 seconds, and this SSH session disconnects."
+echo "That is normal. The result is written to: $START_LOG"
+rm -f "$START_LOG"
+setsid nohup bash "$DIR/switch-port.sh" >/dev/null 2>&1 </dev/null &
+exit 0
 RESTART_EOF
   mv -f "$RESTART.tmp" "$RESTART"
   chmod 755 "$RESTART"
 }
 
 save_link() {
-  local link
+  local link link_dir
   if [ "$MODE" = tls ]; then
     link="vless://${UUID}@${HOST}:${PORT}?encryption=none&security=tls&sni=${SNI}&fp=chrome&alpn=http/1.1&allowInsecure=1&insecure=1&type=ws&host=${HOSTHDR}&path=%2F${WS_PATH#/}#HTTP-CORAZON-Altare-TLS"
   else
@@ -507,6 +618,7 @@ save_link() {
   printf '%s\n' "$link" >"$LINK_FILE"
   chmod 600 "$LINK_FILE"
   write_restart_script
+  write_switch_script
 
   say ""
   say "=============================================================="
@@ -514,13 +626,58 @@ save_link() {
     say "TEST MODE: nothing was stopped or started on this server."
   fi
   say "Mode: $MODE. Site name in the link: $SNI"
-  say "Done. Copy the whole line below into Hiddify (add from clipboard):"
+  say "Your link. Copy the whole line below (add it to Hiddify from the clipboard):"
   say ""
   say "$link"
   say ""
   say "=============================================================="
-  say "Saved to $LINK_FILE (read it later with: cat $LINK_FILE)"
-  say "After a server reboot, run: bash $RESTART"
+  link_dir="$(dirname "$LINK_HOME")"
+  if [ -d "$link_dir" ] && [ -w "$link_dir" ] && cp -f "$LINK_FILE" "$LINK_HOME" 2>/dev/null; then
+    chmod 600 "$LINK_HOME" 2>/dev/null || true
+    say "Also saved to $LINK_HOME (open it in the web console, Filesystem tab)."
+  else
+    say "Saved to $LINK_FILE (read it later with: cat $LINK_FILE)"
+  fi
+}
+
+# Starts the proxy. If the platform SSH service holds the port, the helper stops it after a delay.
+start_proxy() {
+  local kind line
+  kind="$(bash "$SWITCH" --check 2>/dev/null || echo other)"
+  if [ "$DRY_RUN" = 1 ]; then
+    say "Test mode: the port is currently: $kind. Nothing is stopped or started."
+    return 0
+  fi
+  case "$kind" in
+    free|mine|ssh) ;;
+    *) fail "Port $PORT is used by another program. Nothing was stopped. Send a screenshot of this screen." ;;
+  esac
+
+  rm -f "$START_LOG"
+  SWITCH_DELAY="$SWITCH_DELAY" setsid nohup bash "$SWITCH" >/dev/null 2>&1 </dev/null &
+
+  if [ "$kind" = ssh ]; then
+    say ""
+    say "SSH will disconnect now (normal). The platform SSH service uses port $PORT,"
+    say "and it is stopped in about $SWITCH_DELAY seconds. The link is printed above and saved in $LINK_FILE."
+    say "The proxy then starts by itself. The result is written to $START_LOG."
+    say "SSH to this server will not work until the server restarts. After a restart, reconnect and run:"
+    say "bash $RESTART"
+    return 0
+  fi
+
+  for _ in $(seq 1 40); do
+    if grep -q '^RESULT:' "$START_LOG" 2>/dev/null; then
+      line="$(grep '^RESULT:' "$START_LOG" | tail -n 1)"
+      if [[ "$line" == "RESULT: OK"* ]]; then
+        say "The proxy is running on port $PORT. Copy the link above into Hiddify."
+        return 0
+      fi
+      fail "The proxy did not start. $line Send a screenshot of this screen."
+    fi
+    sleep 1
+  done
+  fail "No result yet. Check it later with: cat $START_LOG"
 }
 
 main() {
@@ -545,12 +702,11 @@ main() {
   step "4/6 Writing and checking the config"
   write_config
 
-  step "5/6 Stopping SSH and old proxy, then starting the proxy"
-  stop_old_services
-  start_xray
-
-  step "6/6 Saving the link"
+  step "5/6 Saving the link"
   save_link
+
+  step "6/6 Starting the proxy"
+  start_proxy
 }
 
 main "$@"
