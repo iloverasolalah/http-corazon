@@ -2,7 +2,7 @@ name: update
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -52,5 +52,15 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Update subscription files"
-            git push
+            # Another commit may have landed while this run was working: rebase onto it, then push.
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" = 3 ]; then
+                echo "Push failed after 3 attempts"
+                exit 1
+              fi
+              sleep 5
+            done
           fi
