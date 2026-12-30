@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
-# Altare setup: builds a private VLESS + Reality proxy on this server with Xray-core.
+# Altare setup: builds a private VLESS proxy on this server with Xray-core.
 # Safe to run again: the ID and keys are kept, so the link does not change.
 #
+# Two modes:
+#   tls (default)  VLESS over WebSocket with TLS on the same port, using a
+#                  self-signed certificate. Default SNI telmidtice.men.gov.ma.
+#   reality        VLESS with Reality. Default SNI www.microsoft.com.
+#
 #   curl -fsSL https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/tools/altare-setup.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/tools/altare-setup.sh | SNI=www.apple.com bash
+#   curl -fsSL https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/tools/altare-setup.sh | MODE=reality SNI=www.microsoft.com bash
 #
 # Settings (environment variables, all optional):
-#   SNI          site name the connection pretends to be, default www.microsoft.com
+#   MODE         tls (default) or reality
+#   SNI          site name the connection pretends to be. Default depends on MODE:
+#                telmidtice.men.gov.ma (tls) or www.microsoft.com (reality)
+#   HOSTHDR      tls mode only: Host header of the WebSocket request, default the same as SNI
 #   PORT         TCP port to listen on, default 32242
 #   HOST         server address written into the link, default us-dal02.altare.global
 #   XRAY_DIR     install folder, default /opt/xray
@@ -14,7 +22,14 @@
 
 set -euo pipefail
 
-SNI="${SNI:-www.microsoft.com}"
+MODE="${MODE:-tls}"
+if [ "$MODE" = tls ]; then
+  SNI_DEFAULT="telmidtice.men.gov.ma"
+else
+  SNI_DEFAULT="www.microsoft.com"
+fi
+SNI="${SNI:-$SNI_DEFAULT}"
+HOSTHDR="${HOSTHDR:-$SNI}"
 PORT="${PORT:-32242}"
 HOST="${HOST:-us-dal02.altare.global}"
 XRAY_DIR="${XRAY_DIR:-/opt/xray}"
@@ -26,6 +41,8 @@ STATE="$XRAY_DIR/state.env"
 LINK_FILE="$XRAY_DIR/link.txt"
 LOG="$XRAY_DIR/xray.log"
 RESTART="$XRAY_DIR/restart.sh"
+CERT_FILE="$XRAY_DIR/cert.pem"
+KEY_FILE="$XRAY_DIR/key.pem"
 RELEASE_BASE="https://github.com/XTLS/Xray-core/releases/latest/download"
 
 TMP_DIR=""
@@ -34,6 +51,7 @@ UUID=""
 PRIVATE_KEY=""
 PUBLIC_KEY=""
 SHORT_ID=""
+WS_PATH=""
 
 say() { printf '%s\n' "$*"; }
 step() { printf '\n== %s\n' "$*"; }
@@ -44,6 +62,7 @@ trap cleanup EXIT
 valid_uuid() { [[ "$1" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; }
 valid_key() { [[ "$1" =~ ^[A-Za-z0-9_-]{43}$ ]]; }
 valid_sid() { [[ "$1" =~ ^[0-9a-f]{16}$ ]]; }
+valid_path() { [[ "$1" =~ ^/[a-z0-9]{8,32}$ ]]; }
 
 # Reads NAME=value from the state file (empty when missing).
 read_state_value() {
@@ -91,7 +110,12 @@ port_listening() {
 }
 
 validate_settings() {
-  [[ "$SNI" =~ ^[A-Za-z0-9.-]+$ ]] || fail "SNI looks wrong. Use a plain site name such as www.microsoft.com."
+  case "$MODE" in
+    tls|reality) ;;
+    *) fail "MODE must be tls or reality." ;;
+  esac
+  [[ "$SNI" =~ ^[A-Za-z0-9.-]+$ ]] || fail "SNI looks wrong. Use a plain site name such as telmidtice.men.gov.ma."
+  [[ "$HOSTHDR" =~ ^[A-Za-z0-9.-]+$ ]] || fail "HOSTHDR looks wrong. Use a plain site name."
   [[ "$HOST" =~ ^[A-Za-z0-9.-]+$ ]] || fail "HOST looks wrong. Use a plain server name."
   if ! [[ "$PORT" =~ ^[0-9]+$ ]] || [ "$PORT" -lt 1 ] || [ "$PORT" -gt 65535 ]; then
     fail "PORT must be a number from 1 to 65535."
@@ -155,12 +179,32 @@ download_xray() {
   say "Xray installed in $XRAY_DIR: $("$XRAY_BIN" version 2>/dev/null </dev/null | awk 'NR == 1 {print $1, $2}' || true)"
 }
 
+# Writes the state file. Keys and ID are always kept there, so switching modes keeps the same ID.
+save_state() {
+  umask 077
+  {
+    printf 'MODE=%s\n' "$MODE"
+    printf 'UUID=%s\n' "$UUID"
+    printf 'PRIVATE_KEY=%s\n' "$PRIVATE_KEY"
+    printf 'PUBLIC_KEY=%s\n' "$PUBLIC_KEY"
+    printf 'SHORT_ID=%s\n' "$SHORT_ID"
+    printf 'WS_PATH=%s\n' "$WS_PATH"
+    printf 'PORT=%s\n' "$PORT"
+    printf 'SNI=%s\n' "$SNI"
+    printf 'HOSTHDR=%s\n' "$HOSTHDR"
+    printf 'HOST=%s\n' "$HOST"
+  } >"$STATE.tmp"
+  mv -f "$STATE.tmp" "$STATE"
+  chmod 600 "$STATE"
+}
+
 make_keys() {
-  local uuid priv pub sid kp
+  local uuid priv pub sid path kp
   uuid="$(read_state_value UUID)"
   priv="$(read_state_value PRIVATE_KEY)"
   pub="$(read_state_value PUBLIC_KEY)"
   sid="$(read_state_value SHORT_ID)"
+  path="$(read_state_value WS_PATH)"
 
   if valid_uuid "$uuid"; then
     say "Kept the existing ID, so the link stays the same."
@@ -188,40 +232,64 @@ make_keys() {
     say "Created a new short ID."
   fi
 
+  if ! valid_path "$path"; then
+    path="/$(openssl rand -hex 6)"
+    valid_path "$path" || fail "Could not create the WebSocket path."
+    say "Created a new WebSocket path."
+  fi
+
   UUID="$uuid"
   PRIVATE_KEY="$priv"
   PUBLIC_KEY="$pub"
   SHORT_ID="$sid"
-
-  umask 077
-  {
-    printf 'UUID=%s\n' "$UUID"
-    printf 'PRIVATE_KEY=%s\n' "$PRIVATE_KEY"
-    printf 'PUBLIC_KEY=%s\n' "$PUBLIC_KEY"
-    printf 'SHORT_ID=%s\n' "$SHORT_ID"
-    printf 'PORT=%s\n' "$PORT"
-    printf 'SNI=%s\n' "$SNI"
-    printf 'HOST=%s\n' "$HOST"
-  } >"$STATE.tmp"
-  mv -f "$STATE.tmp" "$STATE"
-  chmod 600 "$STATE"
+  WS_PATH="$path"
+  save_state
 }
 
-write_config() {
+# Makes a self-signed certificate for $SNI, or keeps the one already there when it still fits.
+make_tls_cert() {
+  local sans
+  if [ -s "$CERT_FILE" ] && [ -s "$KEY_FILE" ] \
+    && openssl x509 -in "$CERT_FILE" -noout -checkend 86400 >/dev/null 2>&1; then
+    sans="$(openssl x509 -in "$CERT_FILE" -noout -ext subjectAltName 2>/dev/null | tail -n 1 | tr -d ' \t\r' || true)"
+    case ",$sans," in
+      *",DNS:$SNI,"*)
+        say "Kept the existing certificate for $SNI."
+        return 0
+        ;;
+    esac
+  fi
   umask 077
-  cat >"$CONF.tmp" <<EOF
-{
-  "log": { "loglevel": "warning" },
-  "inbounds": [
-    {
-      "listen": "0.0.0.0",
-      "port": $PORT,
-      "protocol": "vless",
-      "settings": {
-        "clients": [ { "id": "$UUID", "flow": "xtls-rprx-vision" } ],
-        "decryption": "none"
-      },
-      "streamSettings": {
+  openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 3650 \
+    -subj "/CN=$SNI" -addext "subjectAltName=DNS:$SNI" \
+    -keyout "$KEY_FILE.tmp" -out "$CERT_FILE.tmp" </dev/null >/dev/null 2>&1 \
+    || fail "Could not create the certificate with openssl. Send a screenshot of this screen."
+  mv -f "$KEY_FILE.tmp" "$KEY_FILE"
+  mv -f "$CERT_FILE.tmp" "$CERT_FILE"
+  chmod 600 "$KEY_FILE"
+  chmod 644 "$CERT_FILE"
+  say "Created a new self-signed certificate for $SNI."
+}
+
+# The "streamSettings" part of the server config, for each mode (no trailing comma).
+tls_stream_json() {
+  cat <<EOF
+"streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "$SNI",
+          "alpn": [ "http/1.1" ],
+          "certificates": [ { "certificateFile": "$CERT_FILE", "keyFile": "$KEY_FILE" } ]
+        },
+        "wsSettings": { "path": "$WS_PATH" }
+      }
+EOF
+}
+
+reality_stream_json() {
+  cat <<EOF
+"streamSettings": {
         "network": "tcp",
         "security": "reality",
         "realitySettings": {
@@ -233,6 +301,34 @@ write_config() {
           "shortIds": [ "$SHORT_ID" ]
         }
       }
+EOF
+}
+
+write_config() {
+  local client stream
+  umask 077
+  if [ "$MODE" = tls ]; then
+    make_tls_cert
+    client="{ \"id\": \"$UUID\" }"
+    stream="$(tls_stream_json)"
+  else
+    client="{ \"id\": \"$UUID\", \"flow\": \"xtls-rprx-vision\" }"
+    stream="$(reality_stream_json)"
+  fi
+
+  cat >"$CONF.tmp" <<EOF
+{
+  "log": { "loglevel": "warning" },
+  "inbounds": [
+    {
+      "listen": "0.0.0.0",
+      "port": $PORT,
+      "protocol": "vless",
+      "settings": {
+        "clients": [ $client ],
+        "decryption": "none"
+      },
+      $stream
     }
   ],
   "outbounds": [
@@ -307,8 +403,16 @@ XRAY_BIN="$DIR/xray"
 CONF="$DIR/config.json"
 LOG="$DIR/xray.log"
 LINK_FILE="$DIR/link.txt"
-PORT="$(awk -F= '$1 == "PORT" {print $2; exit}' "$DIR/state.env" 2>/dev/null)"
+
+# Reads NAME=value from state.env (empty when missing).
+read_setting() {
+  awk -v k="$1" 'index($0, k "=") == 1 {print substr($0, length(k) + 2); exit}' "$DIR/state.env" 2>/dev/null
+}
+PORT="$(read_setting PORT)"
 PORT="${PORT:-32242}"
+# Installs made before the TLS mode existed are Reality installs.
+MODE="$(read_setting MODE)"
+MODE="${MODE:-reality}"
 
 kill_named() {
   local d pid name
@@ -344,7 +448,20 @@ if [ ! -x "$XRAY_BIN" ] || [ ! -f "$CONF" ]; then
   exit 1
 fi
 
-echo "Stopping SSH on port $PORT and any old proxy..."
+# The saved settings and the saved config must be for the same mode.
+if [ "$MODE" = tls ]; then
+  if ! grep -qF '"security": "tls"' "$CONF" || [ ! -s "$DIR/cert.pem" ] || [ ! -s "$DIR/key.pem" ]; then
+    echo "The saved setup does not match its settings. Run the setup line again."
+    exit 1
+  fi
+else
+  if ! grep -qF '"security": "reality"' "$CONF"; then
+    echo "The saved setup does not match its settings. Run the setup line again."
+    exit 1
+  fi
+fi
+
+echo "Starting the proxy in $MODE mode. Stopping SSH on port $PORT and any old proxy first..."
 if command -v systemctl >/dev/null 2>&1; then
   for u in ssh.socket ssh.service sshd.service; do
     systemctl stop "$u" </dev/null >/dev/null 2>&1 || true
@@ -381,7 +498,11 @@ RESTART_EOF
 
 save_link() {
   local link
-  link="vless://${UUID}@${HOST}:${PORT}?encryption=none&flow=xtls-rprx-vision&security=reality&sni=${SNI}&fp=chrome&pbk=${PUBLIC_KEY}&sid=${SHORT_ID}&type=tcp#HTTP-CORAZON-Altare"
+  if [ "$MODE" = tls ]; then
+    link="vless://${UUID}@${HOST}:${PORT}?encryption=none&security=tls&sni=${SNI}&fp=chrome&alpn=http/1.1&allowInsecure=1&insecure=1&type=ws&host=${HOSTHDR}&path=%2F${WS_PATH#/}#HTTP-CORAZON-Altare-TLS"
+  else
+    link="vless://${UUID}@${HOST}:${PORT}?encryption=none&flow=xtls-rprx-vision&security=reality&sni=${SNI}&fp=chrome&pbk=${PUBLIC_KEY}&sid=${SHORT_ID}&type=tcp#HTTP-CORAZON-Altare"
+  fi
   umask 077
   printf '%s\n' "$link" >"$LINK_FILE"
   chmod 600 "$LINK_FILE"
@@ -392,6 +513,7 @@ save_link() {
   if [ "$DRY_RUN" = 1 ]; then
     say "TEST MODE: nothing was stopped or started on this server."
   fi
+  say "Mode: $MODE. Site name in the link: $SNI"
   say "Done. Copy the whole line below into Hiddify (add from clipboard):"
   say ""
   say "$link"
@@ -409,6 +531,7 @@ main() {
   if [ "$DRY_RUN" = 1 ]; then
     say "TEST MODE (DRY_RUN=1): building only, nothing will be stopped or started."
   fi
+  say "Mode: $MODE (SNI $SNI, port $PORT)."
 
   step "1/6 Checking tools"
   install_tools
