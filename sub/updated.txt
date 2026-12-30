@@ -1,21 +1,17 @@
-Updated: 2026-12-29 21:46 UTC
+Updated: 2026-12-30 02:46 UTC
 Sources listed: 686
 Sources that could be read: 683
 Sources that failed: 3
-Links found: 1648012
-Unique links: 523176
-Unique servers: 131910
-Servers tested (cap 3000): 3000
-Live servers: 1254
-Live links in mixed.txt and plain.txt: 6129
-Live links by type:
-  vless: 3005
-  vmess: 1698
-  trojan: 803
-  ss: 621
-  hysteria2 and hy2 (in mixed/plain only): 2
-Small files (lite.txt, lite-vless.txt, lite-vmess.txt, lite-trojan.txt, each at most 60 KB encoded):
-  lite.txt: 150 links
-  lite-vless.txt: 100 links
-  lite-vmess.txt: 100 links
-  lite-trojan.txt: 100 links
+Unique servers found: 132019
+Checked by TCP connect: 3000, live: 1932
+Tested through Xray-core (2 requests each): 800
+Working through the tunnel (verified): 37
+Speed measured for 28 of them
+Exit country known for 35 of them
+Files (all contain only verified servers):
+  best.txt (lowest latency): 37 links
+  gaming.txt (lowest latency, one per host): 30 links
+  streaming.txt (best speed, latency up to 400 ms): 3 links
+  lite.txt: 37 links
+  mixed.txt and plain.txt: all verified links: 37
+Note: latency and speed are measured from GitHub's US servers, not from your location.

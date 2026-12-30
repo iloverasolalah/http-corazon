@@ -1,0 +1,21 @@
+{
+ "updated_utc": "2026-12-30 02:46 UTC",
+ "sources_listed": 686,
+ "sources_read": 683,
+ "sources_failed": 3,
+ "unique_servers_found": 132019,
+ "tcp_checked": 3000,
+ "tcp_live": 1932,
+ "xray_tested": 800,
+ "working_verified": 37,
+ "xray_version": "Xray 26.12.22 (Xray, Penetrates Everything.) cb0b20e (go1.27.5 linux/amd64)",
+ "seconds": 230,
+ "lists": {
+  "best": 37,
+  "gaming": 30,
+  "streaming": 3,
+  "lite": 37,
+  "mixed": 37
+ },
+ "streaming_sorted_by_speed": true
+}
