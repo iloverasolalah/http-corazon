@@ -722,7 +722,7 @@ def main():
         f"  lite.txt: {len(lite_all)} links",
         f"  stable.txt (3+ passes in a row, 80%+ over the last {stability.WINDOW_RUNS} runs): "
         f"{len(stable_by_name['stable'])} links"
-        + (f" (fewer than {STABLE_MIN} qualified: {stable_stats['filled']} added with fewer passes)"
+        + (f" (only {stable_stats['qualified']} qualified; the rest are servers with fewer passes in a row)"
            if stable_stats["filled_used"] else ""),
         f"  stable-gaming.txt: {len(stable_by_name['stable-gaming'])} links",
         f"  stable-streaming.txt: {len(stable_by_name['stable-streaming'])} links",
