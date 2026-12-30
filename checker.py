@@ -30,9 +30,9 @@ CHECK_URL = os.environ.get("CHECK_URL", "https://www.gstatic.com/generate_204")
 SPEED_URL = os.environ.get("SPEED_URL", "https://speed.cloudflare.com/__down?bytes=1000000")
 GEO_URL = os.environ.get("GEO_URL", "https://www.cloudflare.com/cdn-cgi/trace")
 BASE_PORT = int(os.environ.get("XRAY_BASE_PORT", "21080"))
-REQUEST_TIMEOUT = 8
-SPEED_TIMEOUT = 15
-START_WAIT = 5
+REQUEST_TIMEOUT = 6
+SPEED_TIMEOUT = 12
+START_WAIT = 3
 SPEED_MIN_BYTES = 300_000
 USER_AGENT = "Mozilla/5.0 (compatible; http-corazon-checker)"
 FINGERPRINTS = {"chrome", "firefox", "safari", "ios", "android", "edge", "360", "qq", "random", "randomized"}

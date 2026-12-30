@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/iloverasolalah/http-corazon/main/sub/lite.txt
 
 Other files in `sub/`:
 
-- `best.txt`, `gaming.txt`, `streaming.txt`, `lite.txt`: base64 subscriptions. Each has a `-plain` copy with one link per line (for example `best-plain.txt`).
+- `best.txt`, `gaming.txt`, `streaming.txt`, `lite.txt`: base64 subscriptions. Each has a `-plain` copy with one link per line (for example `best-plain.txt`). The decoded body starts with three header lines (`#profile-title: HTTP CORAZON`, `#profile-update-interval: 3`, `#support-url: ...`) that apps such as Hiddify and v2rayN read as the profile name and update interval. The `-plain` copies do not have them.
 - `lite-vless.txt`, `lite-vmess.txt`, `lite-trojan.txt`, `lite-ss.txt`: verified servers per protocol, each with a `-plain` copy.
 - `mixed.txt` and `plain.txt`: all verified servers, in one base64 subscription and as one link per line.
 - `vless.txt`, `vmess.txt`, `trojan.txt`, `ss.txt`: all verified servers per protocol, base64.
@@ -67,7 +67,7 @@ listed only if it answered two requests through its own tunnel.
   (about 1 MB) and an exit-country check.
 - `state/good.json` keeps the servers that worked last time. They are tested first in the next run.
   `state/tested.json` records when each server was last tested, so the rest of the candidates rotate.
-- The run stops testing after about 13 minutes and finishes within about 20 minutes, so it stays inside the workflow time limit.
+- Each run checks up to 4000 servers through Xray-core with 40 at a time. It stops starting new tests after about 20 minutes and finishes within about 26 minutes, inside the 30-minute workflow limit. Servers that worked last time are always tested first; the others rotate, so the coverage grows from run to run.
 - `.github/workflows/update.yml` runs every 3 hours and on manual start. It installs a pinned
   Xray-core release and checks its SHA-256 before use.
 

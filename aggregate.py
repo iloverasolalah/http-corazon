@@ -45,17 +45,19 @@ FETCH_WORKERS = 32
 MAX_BODY_BYTES = 30 * 1024 * 1024
 TCP_TIMEOUT = 3
 TCP_WORKERS = 200
-TCP_CAP = 3000
-XRAY_CAP = 800
-XRAY_WORKERS = 12
-RUN_LIMIT = 13 * 60        # seconds from start: no new server test starts after this
-EXTRAS_LIMIT = 19 * 60     # seconds from start: no new speed or country test starts after this
-SPEED_TOP = 120
-GEO_TOP = 200
+TCP_CAP = 7000
+XRAY_CAP = 4000
+XRAY_WORKERS = 40
+RUN_LIMIT = 20 * 60        # seconds from start: no new server test starts after this
+EXTRAS_LIMIT = 24 * 60     # seconds from start: no new speed or country test starts after this
+SPEED_TOP = 400
+GEO_TOP = 400
 BEST_COUNT = 50
 GAMING_COUNT = 30
 STREAMING_COUNT = 40
 STREAMING_MAX_MS = 400
+STREAMING_RELAX_MS = 1000  # used only when fewer than STREAMING_MIN servers pass the faster bar
+STREAMING_MIN = 15
 LITE_COUNT = 150
 LITE_TYPE_COUNT = 100
 LIST_MAX_BYTES = 60 * 1024
@@ -66,6 +68,13 @@ COMMON_PORTS = {80, 443, 2052, 2053, 2082, 2083, 2086, 2087, 2095, 2096, 8080, 8
 GOOD_NETWORKS = {"ws", "grpc", "h2", "httpupgrade", "xhttp"}
 GOOD_SECURITY = {"tls", "reality"}
 FILE_TYPES = {"vless": "vless", "vmess": "vmess", "trojan": "trojan", "shadowsocks": "ss"}
+# Header lines at the top of every base64 subscription. Clients such as Hiddify and v2rayN read them
+# from the decoded body and ignore any other line starting with "#".
+PROFILE_HEADERS = [
+    "#profile-title: HTTP CORAZON",
+    "#profile-update-interval: 3",
+    "#support-url: https://github.com/iloverasolalah/http-corazon",
+]
 
 LINK_RE = re.compile(
     r"(?<![A-Za-z0-9])(?:vmess|vless|trojan|ss|hysteria2|hy2)://[^\s\"'<>]+",
@@ -238,9 +247,8 @@ def pick_links(ordered, count, caps=(2,), max_bytes=None):
 
 
 def as_subscription(lines):
-    if not lines:
-        return ""
-    payload = ("\n".join(lines) + "\n").encode("utf-8")
+    """Base64 subscription: profile headers first, then one link per line."""
+    payload = ("\n".join(PROFILE_HEADERS + list(lines)) + "\n").encode("utf-8")
     return base64.b64encode(payload).decode("ascii") + "\n"
 
 
@@ -282,11 +290,18 @@ def collect_candidates(unique):
     return endpoints
 
 
-def run_tcp_precheck(endpoints):
-    """Return {endpoint: latency_ms} for live servers in a prioritised sample."""
+def run_tcp_precheck(endpoints, last_tested):
+    """Return (sample, {endpoint: latency_ms}) for live servers in a prioritised sample.
+
+    Within each priority tier, servers that were never tested through Xray (or were tested
+    long ago) come before the ones tested in the last 14 days, so each run reaches new servers.
+    """
     order = list(endpoints)
     random.shuffle(order)
-    order.sort(key=lambda endpoint: endpoints[endpoint][0][0])
+    order.sort(key=lambda endpoint: (
+        endpoints[endpoint][0][0],
+        endpoint_key(endpoint) in last_tested,
+    ))
     sample = order[:TCP_CAP]
     with cf.ThreadPoolExecutor(max_workers=TCP_WORKERS) as pool:
         results = list(pool.map(tcp_latency_ms, sample))
@@ -309,6 +324,7 @@ def build_test_queue(endpoints, live, good_entries, last_tested):
         pool[endpoint] = list(endpoints[endpoint])
 
     def sort_key(endpoint):
+        # Previously good servers first (group 0), then by priority tier, then the least recently tested.
         group = min(tier for tier, _ in pool[endpoint])
         return (group, last_tested.get(endpoint_key(endpoint), 0), random.random())
 
@@ -362,11 +378,11 @@ def main():
         unique.setdefault(link.split("#")[0], link)
 
     endpoints = collect_candidates(unique)
-    sample, live = run_tcp_precheck(endpoints)
-    log(f"unique links: {len(unique)}, servers: {len(endpoints)}, tcp checked: {len(sample)}, tcp live: {len(live)}")
-
     good_entries = load_json(GOOD_FILE, [])
     last_tested = load_json(TESTED_FILE, {})
+    sample, live = run_tcp_precheck(endpoints, last_tested)
+    log(f"unique links: {len(unique)}, servers: {len(endpoints)}, tcp checked: {len(sample)}, tcp live: {len(live)}")
+
     shares = build_test_queue(endpoints, live, good_entries, last_tested)
     log(f"servers queued for the Xray test: {len(shares)}")
     if not shares:
@@ -435,10 +451,20 @@ def main():
     best = pick_links(by_latency, BEST_COUNT, caps=(2,), max_bytes=LIST_MAX_BYTES)
     gaming = pick_links(by_latency, GAMING_COUNT, caps=(1,), max_bytes=LIST_MAX_BYTES)
 
+    # Streaming: servers with a real measured download, fastest first. If fewer than STREAMING_MIN
+    # pass the latency bar, the latency bar is relaxed so the list still has enough servers.
+    streaming_max_ms = STREAMING_MAX_MS
     streaming_order = sorted(
-        (v for v in verified if v["speed"] is not None and v["latency"] <= STREAMING_MAX_MS),
+        (v for v in verified if v["speed"] is not None and v["latency"] <= streaming_max_ms),
         key=lambda v: (-v["speed"], v["latency"]),
     )
+    if len(streaming_order) < STREAMING_MIN:
+        streaming_max_ms = STREAMING_RELAX_MS
+        streaming_order = sorted(
+            (v for v in verified if v["speed"] is not None and v["latency"] <= streaming_max_ms),
+            key=lambda v: (-v["speed"], v["latency"]),
+        )
+    streaming_relaxed = streaming_max_ms != STREAMING_MAX_MS
     streaming_by_speed = bool(streaming_order)
     if streaming_by_speed:
         streaming = pick_links(
@@ -515,6 +541,9 @@ def main():
             "mixed": len(all_links),
         },
         "streaming_sorted_by_speed": streaming_by_speed,
+        "streaming_latency_limit_ms": streaming_max_ms,
+        "streaming_latency_relaxed": streaming_relaxed,
+        "profile_title": "HTTP CORAZON",
     }
     write_file(os.path.join(SUB_DIR, "status.json"), json.dumps(status, indent=1) + "\n")
 
@@ -532,7 +561,7 @@ def main():
         "Files (all contain only verified servers):",
         f"  best.txt (lowest latency): {len(best)} links",
         f"  gaming.txt (lowest latency, one per host): {len(gaming)} links",
-        "  streaming.txt (best speed, latency up to " + str(STREAMING_MAX_MS) + " ms): "
+        "  streaming.txt (best speed, latency up to " + str(streaming_max_ms) + " ms): "
         + f"{len(streaming)} links"
         + ("" if streaming_by_speed else " (speed not measured this run, sorted by latency)"),
         f"  lite.txt: {len(lite_all)} links",
